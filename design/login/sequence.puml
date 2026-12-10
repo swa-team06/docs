@@ -1,0 +1,204 @@
+
+@startuml CILS_OIDC_Login
+
+title CILS - OIDC 로그인 시퀀스 다이어그램\n(SSO 세션 없음 / ID-PW 로그인 성공)
+
+skinparam defaultFontName "Noto Sans CJK KR"
+autonumber
+
+actor "사용자" as User
+participant "웹 브라우저" as Browser
+participant "Client Application\n(Spring Boot)" as Client
+
+box "CILS - OIDC 인증 서버" #EAF2F8
+    participant "Authorization Endpoint" as AuthEndpoint
+    participant "Login Endpoint" as LoginEndpoint
+    participant "사용자 인증 서비스" as AuthService
+    participant "SSO 세션 관리" as SSO
+    participant "Token Endpoint" as TokenEndpoint
+    participant "토큰 발급 서비스" as TokenService
+end box
+
+database "Client 등록 정보 저장소" as ClientDB
+database "사용자 저장소" as UserDB
+database "HTTP 세션 저장소\n(Spring Session / Redis)" as HttpSessionDB #DBEAFE
+database "SSO 세션 저장소" as SessionDB
+database "인가 저장소\n(인가 코드 · 토큰 묶음)" as CodeDB
+database "세션-인가 연결 저장소\n(GrantSessionIndex)" as GrantDB #DBEAFE
+
+== 1. OIDC 로그인 요청 ==
+
+User -> Browser : 로그인 선택
+Browser -> Client : 로그인 요청
+
+Client -> Client : state, nonce 생성\nPKCE code_verifier / challenge 생성
+Client -> Client : state, nonce, code_verifier 임시 저장
+
+Client --> Browser : 302 Redirect (Authorization URL)
+
+Browser -> AuthEndpoint : GET /oauth2/authorize\n(client_id, redirect_uri, scope,\nresponse_type=code, state,\nnonce, code_challenge)
+
+== 2. OIDC 인가 요청 검증 ==
+
+AuthEndpoint -> ClientDB : client_id로 등록 정보 조회
+ClientDB --> AuthEndpoint : Client 등록 정보
+
+AuthEndpoint -> AuthEndpoint : client_id 검증
+AuthEndpoint -> AuthEndpoint : redirect_uri 일치 여부 검증
+AuthEndpoint -> AuthEndpoint : response_type, scope 검증
+AuthEndpoint -> AuthEndpoint : PKCE 요청 파라미터 검증
+
+note right of AuthEndpoint
+  OIDC 인가 요청의 유효성을 검사한다.
+  사용자 ID/PW 검증은 수행하지 않는다.
+end note
+
+== 3. 기존 SSO 세션 확인 ==
+
+AuthEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>쿠키의 HTTP 세션 조회\n<color #2563EB>(SecurityContext, CILS_SID)
+HttpSessionDB -[#2563EB]-> AuthEndpoint : <color #2563EB>세션 없음 (sid 없음)
+AuthEndpoint -> AuthEndpoint : 인증되지 않은 사용자
+
+note right of AuthEndpoint
+  본 시나리오는 기존 SSO 세션이
+  존재하지 않는 상황만 다룬다.
+  <color #2563EB>sid가 없으므로 SSO 세션 저장소는 조회하지 않는다.</color>
+end note
+
+== 4. 로그인 페이지 제공 ==
+
+AuthEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>HTTP 세션 생성\n<color #2563EB>+ 인가 요청 컨텍스트 저장
+HttpSessionDB -[#2563EB]-> AuthEndpoint : <color #2563EB>저장 완료
+AuthEndpoint --> Browser : 302 Redirect (/login)\n<color #2563EB>Set-Cookie: HTTP 세션 ID
+
+Browser -> LoginEndpoint : GET /login\n<color #2563EB>(HTTP 세션 쿠키 포함)
+LoginEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>CSRF 토큰 저장
+LoginEndpoint --> Browser : 로그인 페이지 응답
+
+Browser --> User : 로그인 화면 표시
+
+== 5. 사용자 ID/PW 인증 ==
+
+User -> Browser : ID / Password 입력
+Browser -> LoginEndpoint : POST /login\n(ID, Password, CSRF Token)
+
+LoginEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>CSRF 토큰 확인
+
+LoginEndpoint -> AuthService : 사용자 인증 요청\n(ID, Password)
+
+AuthService -> UserDB : 로그인 ID로 사용자 정보 조회
+UserDB --> AuthService : 사용자 정보 및 비밀번호 해시
+
+AuthService -> AuthService : PasswordEncoder를 통한\n비밀번호 검증
+
+AuthService --> LoginEndpoint : 인증 성공 (사용자 식별 정보)
+
+LoginEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>HTTP 세션 ID 교체 (세션 고정 방지)\n<color #2563EB>+ SecurityContext(subjectId) 저장
+
+== 6. 신규 SSO 세션 생성 ==
+
+LoginEndpoint -> SSO : SSO 세션 생성 요청\n(인증된 사용자 정보)
+
+SSO -> SSO : <color #2563EB>sid 생성 (HTTP 세션 ID와 다른 무작위 값)
+SSO -> SessionDB : 신규 SSO 세션 저장\n<color #2563EB>(sid, subjectId, active=true,\n<color #2563EB>participants=∅)
+SessionDB --> SSO : 저장 완료
+
+SSO --> LoginEndpoint : 세션 생성 성공 <color #2563EB>(sid)
+
+LoginEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>CILS_SID = sid 저장
+HttpSessionDB -[#2563EB]-> LoginEndpoint : <color #2563EB>저장 완료
+
+LoginEndpoint --> Browser : <color #2563EB>Set-Cookie: 교체된 HTTP 세션 ID\n302 Redirect (기존 인가 요청 복귀)
+
+note right of LoginEndpoint
+  <color #2563EB>쿠키에는 HTTP 세션 ID만 담는다.</color>
+  <color #2563EB>sid는 HTTP 세션 안(CILS_SID)에 보관하고</color>
+  <color #2563EB>쿠키 값으로 쓰지 않는다 (ID 토큰으로 공개되는 값).</color>
+end note
+
+== 7. 인가 코드 발급 ==
+
+Browser -> AuthEndpoint : 기존 Authorization Request 재개\n<color #2563EB>(HTTP 세션 쿠키 포함)
+
+AuthEndpoint -[#2563EB]> HttpSessionDB : <color #2563EB>SecurityContext, CILS_SID 조회
+HttpSessionDB -[#2563EB]-> AuthEndpoint : <color #2563EB>인증 정보, sid
+
+AuthEndpoint -> SSO : 인증된 SSO 세션 확인 <color #2563EB>(sid)
+SSO -> SessionDB : 세션 정보 조회
+SessionDB --> SSO : 유효한 인증 세션
+SSO --> AuthEndpoint : 사용자 인증 정보
+
+AuthEndpoint -> AuthEndpoint : 인가 요청 컨텍스트 확인
+AuthEndpoint -> AuthEndpoint : Authorization Code 생성\n(사용자, Client, PKCE 정보 연결)
+
+AuthEndpoint -> CodeDB : 인가 코드 및 연관 정보 저장\n<color #2563EB>(인가 1건 = 토큰 묶음, 인가 ID 발급)
+CodeDB --> AuthEndpoint : 저장 완료 <color #2563EB>(인가 ID)
+
+AuthEndpoint -[#2563EB]> SSO : <color #2563EB>참여 앱 등록 (sid, client_id)
+SSO -[#2563EB]> SessionDB : <color #2563EB>participants에 client_id 추가
+SessionDB -[#2563EB]-> SSO : <color #2563EB>저장 완료
+
+AuthEndpoint -[#2563EB]> GrantDB : <color #2563EB>인가 ID ↔ sid 연결 저장 (bind)
+GrantDB -[#2563EB]-> AuthEndpoint : <color #2563EB>저장 완료
+
+AuthEndpoint --> Browser : 302 Redirect\n(redirect_uri?code=...&state=...)
+
+Browser -> Client : Authorization Code 및 state 전달
+
+== 8. 인가 코드 교환 ==
+
+Client -> Client : state 검증
+
+Client -> TokenEndpoint : POST /oauth2/token\n(grant_type=authorization_code,\ncode, redirect_uri, client_id,\ncode_verifier, 클라이언트 인증 정보)
+
+TokenEndpoint -> CodeDB : 인가 코드 및 연관 정보 조회
+CodeDB --> TokenEndpoint : 인가 코드 정보
+
+TokenEndpoint -> ClientDB : Client 등록 정보 조회
+ClientDB --> TokenEndpoint : Client 정보
+
+TokenEndpoint -> TokenEndpoint : Client 인증 및 코드 유효성 검증
+TokenEndpoint -> TokenEndpoint : redirect_uri 및 PKCE 검증
+TokenEndpoint -> TokenEndpoint : 코드 일회성 사용 처리
+
+TokenEndpoint -> CodeDB : 인가 코드 사용 완료 처리
+CodeDB --> TokenEndpoint : 처리 완료
+
+== 9. OIDC 토큰 발급 ==
+
+TokenEndpoint -> TokenService : 토큰 발급 요청\n(사용자, Client, Scope, Nonce)
+
+TokenService -[#2563EB]> GrantDB : <color #2563EB>인가 ID로 sid 조회
+GrantDB -[#2563EB]-> TokenService : <color #2563EB>sid
+
+TokenService -> TokenService : ID Token 생성 및 서명\n<color #2563EB>(sid 클레임 포함)
+TokenService -> TokenService : Access Token 생성
+TokenService -[#2563EB]> TokenService : <color #2563EB>Refresh Token 생성
+
+TokenService --> TokenEndpoint : ID Token / Access Token\n<color #2563EB>/ Refresh Token
+
+TokenEndpoint -[#2563EB]> CodeDB : <color #2563EB>발급한 토큰을 인가(토큰 묶음)에 저장\n<color #2563EB>(Access / Refresh / ID Token)
+CodeDB -[#2563EB]-> TokenEndpoint : <color #2563EB>저장 완료
+
+TokenEndpoint --> Client : Token Response\n(ID Token, Access Token\n<color #2563EB>, Refresh Token)
+
+== 10. Client Application 로그인 완료 ==
+
+Client -> Client : ID Token 서명 및 Claims 검증\n(iss, aud, exp, nonce 등)
+
+Client -> Client : 애플리케이션 로그인 세션 생성\n<color #2563EB>(ID Token의 sid 저장,\n<color #2563EB>Refresh Token은 서버에 보관)
+
+Client --> Browser : Set-Cookie: Client 세션 ID\n302 Redirect (서비스 페이지)
+
+Browser -> Client : 서비스 페이지 요청
+Client --> Browser : 서비스 페이지 응답
+
+Browser --> User : 로그인 완료
+
+legend bottom
+  <color #2563EB>파란색</color> = 로그아웃(DCD·시퀀스)이 사용하는 정보를 위해 추가·수정한 부분
+  HTTP 세션 저장소 · 세션-인가 연결 저장소 = 새로 추가한 저장소
+  "인가 코드 저장소" → "인가 저장소(인가 코드 · 토큰 묶음)": 코드와 토큰을 한 묶음으로 저장
+endlegend
+
+@enduml

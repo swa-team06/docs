@@ -1,0 +1,1144 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="conceptual" name="conceptual">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1600" pageHeight="1080" guides="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="사용자의 그룹 소속과 그룹의 앱 역할 관리" vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="16" width="1510" height="50"/>
+        </mxCell>
+        <mxCell id="scope" value="개념 모델   ·   중앙 관리자가 포털에서 현재 배정을 확인하고 그룹 소속 또는 앱 역할을 추가·해제한다." vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="72" width="1520" height="40"/>
+        </mxCell>
+        <mxCell id="admin" value="중앙 관리자 · Administrator&#10;&#10;모든 앱의 권한 관리 담당자" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#7798B0;fillColor=#EDF4F9;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="48" y="166" width="285" height="104"/>
+        </mxCell>
+        <mxCell id="portal" value="관리 포털 · AdminPortal&#10;&#10;현재 배정과 선택 가능한 항목 표시" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#7798B0;fillColor=#EDF4F9;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="603" y="166" width="290" height="104"/>
+        </mxCell>
+        <mxCell id="system" value="CILS · 권한 관리 시스템&#10;&#10;요청자가 중앙 관리자인지 확인" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#7798B0;fillColor=#EDF4F9;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="1182" y="166" width="335" height="104"/>
+        </mxCell>
+        <mxCell id="select" value="대상 사용자 또는 그룹 선택" parent="1" source="admin" target="portal" edge="1" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.25;entryX=0;entryY=0.25;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="submit" value="추가·해제할 항목 지정" parent="1" source="admin" target="portal" edge="1" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.78;entryX=0;entryY=0.78;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="request" value="조회 또는 변경 요청" parent="1" source="portal" target="system" edge="1" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.25;entryX=0;entryY=0.25;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="response" value="목록 또는 변경 결과 반환" parent="1" source="system" target="portal" edge="1" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.78;entryX=1;entryY=0.78;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="domain" value="그룹 소속과 역할 할당을 결정하는 관계" vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="406" width="800" height="41"/>
+        </mxCell>
+        <mxCell id="memberships" value="사용자의 그룹 소속 · PersonMemberships&#10;&#10;한 사용자가 속한 그룹의 집합" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#729C87;fillColor=#E8F4EE;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="251" y="490" width="360" height="108"/>
+        </mxCell>
+        <mxCell id="assignments" value="그룹의 앱별 역할 할당 · GroupAppRoles&#10;&#10;한 그룹이 특정 앱에서 가진 역할의 집합" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#729C87;fillColor=#E8F4EE;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="1010" y="490" width="374" height="108"/>
+        </mxCell>
+        <mxCell id="membership-events" value="1   그룹 목록과 현재 소속 조회&#10;2   소속 추가·해제 후 저장" parent="1" source="system" target="memberships" edge="1" style="edgeStyle=none;rounded=0;exitX=0.22;exitY=1;entryX=0.5;entryY=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"><Array as="points"><mxPoint x="1255.7" y="336"/><mxPoint x="431" y="336"/></Array><mxPoint as="offset" x="0" y="-4"/></mxGeometry>
+        </mxCell>
+        <mxCell id="role-events" value="3   앱별 역할·권한과 현재 할당 조회&#10;4   선택한 앱의 역할 할당·해제 후 저장" parent="1" source="system" target="assignments" edge="1" style="edgeStyle=none;rounded=0;exitX=0.8;exitY=1;entryX=0.85;entryY=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0.08"><Array as="points"><mxPoint x="1450" y="370"/><mxPoint x="1327.9" y="370"/></Array><mxPoint as="offset" x="0" y="-2"/></mxGeometry>
+        </mxCell>
+        <mxCell id="person" value="사용자 · Person&#10;&#10;personId" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#729C87;fillColor=#E8F4EE;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="45" y="736" width="250" height="104"/>
+        </mxCell>
+        <mxCell id="group" value="그룹 · Group&#10;&#10;groupId" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#729C87;fillColor=#E8F4EE;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="553" y="736" width="250" height="104"/>
+        </mxCell>
+        <mxCell id="app" value="연동 앱 · ClientApp&#10;&#10;clientId" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#7798B0;fillColor=#EDF4F9;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="893" y="736" width="250" height="104"/>
+        </mxCell>
+        <mxCell id="role" value="앱 역할 · Role&#10;&#10;roleId" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#729C87;fillColor=#E8F4EE;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="1300" y="736" width="250" height="104"/>
+        </mxCell>
+        <mxCell id="permission" value="권한 · Permission&#10;&#10;code: String" vertex="1" parent="1" style="rounded=0;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=16;strokeWidth=1.4;strokeColor=#729C87;fillColor=#E8F4EE;fontColor=#183A4D;">
+          <mxGeometry as="geometry" x="1300" y="932" width="250" height="104"/>
+        </mxCell>
+        <mxCell id="membership-person" value="대상 사용자 1" parent="1" source="memberships" target="person" edge="1" style="edgeStyle=none;rounded=0;exitX=0.25;exitY=1;entryX=0.5;entryY=0;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="membership-group" value="소속 그룹 1..*" parent="1" source="memberships" target="group" edge="1" style="edgeStyle=none;rounded=0;exitX=0.75;exitY=1;entryX=0.35;entryY=0;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="assignment-group" value="대상 그룹 1" parent="1" source="assignments" target="group" edge="1" style="edgeStyle=none;rounded=0;exitX=0.13;exitY=1;entryX=0.7;entryY=0;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="assignment-app" value="대상 앱 1" parent="1" source="assignments" target="app" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.55;entryY=0;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="assignment-role" value="할당된 역할 0..*" parent="1" source="assignments" target="role" edge="1" style="edgeStyle=none;rounded=0;exitX=0.85;exitY=1;entryX=0.5;entryY=0;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="role-app" value="소속 앱 1" parent="1" source="role" target="app" edge="1" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="role-permission" value="포함 권한 1..*" parent="1" source="role" target="permission" edge="1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="0"></mxGeometry>
+        </mxCell>
+        <mxCell id="permission-app" value="권한을 등록한 앱 1" parent="1" source="permission" target="app" edge="1" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.5;entryX=0.5;entryY=1;endArrow=none;strokeWidth=1.5;strokeColor=#496979;fontFamily=Arial;fontSize=14;labelBackgroundColor=#FFFFFF;fontColor=#203C50;">
+          <mxGeometry as="geometry" relative="1" x="-0.3"><Array as="points"><mxPoint x="1018" y="984"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="rule-title" value="변경 규칙" vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontStyle=1;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="898" width="750" height="34"/>
+        </mxCell>
+        <mxCell id="membership-rule" value="그룹 소속을 변경한 뒤에도 사용자는 하나 이상의 그룹에 속해야 한다." vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="940" width="780" height="36"/>
+        </mxCell>
+        <mxCell id="assignment-rule" value="그룹에는 선택한 앱의 역할만 할당할 수 있다. 해당 앱의 역할을 모두 해제할 수도 있다." vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="984" width="818" height="44"/>
+        </mxCell>
+        <mxCell id="logout-rule" value="소속 또는 역할 할당이 바뀌면 대상 사용자의 모든 활성 SSO 세션을 종료하고, 세션에 참여한 각 앱에 로그아웃을 통지한다." vertex="1" parent="1" style="text;fillColor=none;strokeColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#183C51;">
+          <mxGeometry as="geometry" x="42" y="1030" width="1510" height="38"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="collaboration" name="collaboration">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1640" pageHeight="3494" arrows="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="event1-title" value="외부 이벤트 1   사용자의 소속 그룹 조회" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="32" y="16" width="1500" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-app" value="권한 관리 모듈 · Spring MVC / 서비스" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#C9E1D6;swimlaneFillColor=#F3FAF7;strokeColor=#C9E1D6;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="82" width="865" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-persist" value="영속성 · Spring JDBC" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#CCDDEB;swimlaneFillColor=#F6FAFD;strokeColor=#CCDDEB;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="291" width="865" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-portal" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="148" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-controller" value=":PersonGroupController" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event1-app">
+          <mxGeometry x="94" y="66" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-service" value=":PersonGroupService" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event1-app">
+          <mxGeometry x="579" y="66" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-repo" value=":PersonGroupRepository" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event1-persist">
+          <mxGeometry x="579" y="44" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-jdbc" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event1-persist">
+          <mxGeometry x="94" y="44" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-db" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="335" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-portal-controller" value="1: GET&#xa;/persons/{personId}/groups" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event1-portal" target="event1-controller">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-controller-service" value="1.1: getGroupOptions(&#xa;personId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event1-controller" target="event1-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-service-repo" value="1.1.1: findGroupOptions(&#xa;personId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="event1-service" target="event1-repo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-repo-jdbc" value="1.1.1.1: query(…)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event1-repo" target="event1-jdbc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-jdbc-db" value="1.1.1.1.1: SELECT 사용자·그룹·소속" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event1-jdbc" target="event1-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-notes" value="메시지별 책임 배정" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="36" y="419" width="1200" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-num0" value="1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-grasp0" value="Controller" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="460" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-why0" value="Spring Security가 중앙 관리자임을 확인하면 Spring MVC가 요청을 PersonGroupController에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="460" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-num1" value="1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="494" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-grasp1" value="High Cohesion" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="494" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-why1" value="서비스가 화면에 필요한 조회를 조정하고 결과를 컨트롤러로 반환한다. 컨트롤러는 이를 JSON으로 응답한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="494" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-num2" value="1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="528" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-grasp2" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="528" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-why2" value="사용자 존재 여부, 선택 가능한 그룹과 현재 소속 여부를 한 조회 결과로 반환한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="528" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-num3" value="1.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="562" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-grasp3" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="562" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-why3" value="저장소가 조회 조건을 JdbcTemplate에 바인딩하고 결과 행을 화면에 전달할 조회 결과로 매핑한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="562" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-num4" value="1.1.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="596" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-grasp4" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="596" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-why4" value="PostgreSQL에서 그룹 목록에 대상 사용자의 소속을 연결해 미가입 그룹까지 조회한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="596" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event1-result" value="포털은 응답에 담긴 그룹 목록에서 사용자의 현재 소속을 표시한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#45586C;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="635" width="1480" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-title" value="외부 이벤트 2   사용자의 소속 그룹 변경" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="32" y="707" width="1500" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-app" value="권한 관리 모듈 · Spring MVC / 서비스" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#C9E1D6;swimlaneFillColor=#F3FAF7;strokeColor=#C9E1D6;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="773" width="1265" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-persist" value="영속성 · Spring JDBC" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#CCDDEB;swimlaneFillColor=#F6FAFD;strokeColor=#CCDDEB;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="1118" width="1265" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-portal" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="839" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-controller" value=":PersonGroupController" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event2-app">
+          <mxGeometry x="94" y="66" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-service" value=":PersonGroupService" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event2-app">
+          <mxGeometry x="579" y="66" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-domain" value=":PersonMemberships" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event2-app">
+          <mxGeometry x="1050" y="66" width="190" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-repo" value=":PersonGroupRepository" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event2-persist">
+          <mxGeometry x="579" y="44" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-jdbc" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event2-persist">
+          <mxGeometry x="94" y="44" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-db" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1162" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-portal-controller" value="2: PATCH&#xa;/persons/{personId}/groups" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event2-portal" target="event2-controller">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-controller-service" value="2.1: changeGroups(&#xa;personId, delta, actorId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event2-controller" target="event2-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-service-repo" value="2.1.1: loadForChange(&#xa;personId, delta)&#xa;&#xa;2.1.3: saveChanges(&#xa;personId, changes)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="event2-service" target="event2-repo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-repo-jdbc" value="2.1.1.1: query(…)&#xa;&#xa;2.1.3.1: batchUpdate(…)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event2-repo" target="event2-jdbc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-jdbc-db" value="2.1.1.1.1: SELECT 사용자·그룹·소속&#xa;&#xa;2.1.3.1.1: INSERT / DELETE 연결 행" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event2-jdbc" target="event2-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-service-domain" value="2.1.2: applyGroupChanges(&#xa;delta)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event2-service" target="event2-domain">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-notes" value="메시지별 책임 배정" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="36" y="1246" width="1200" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num0" value="2" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1287" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp0" value="Controller" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1287" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why0" value="Spring Security가 중앙 관리자임을 확인하면 Spring MVC가 요청을 PersonGroupController에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1287" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num1" value="2.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1321" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp1" value="High Cohesion" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1321" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why1" value="서비스가 @Transactional 경계에서 현재 상태 조회, 변경 규칙 검증, 저장을 조정한다. delta에는 추가할 ID와 해제할 ID가 담긴다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1321" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num2" value="2.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1355" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp2" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1355" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why2" value="대상 사용자를 잠근 뒤 최신 소속과 요청한 그룹을 조회한다. 존재하지 않는 사용자나 그룹은 거부한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1355" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num3" value="2.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1389" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp3" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1389" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why3" value="저장소가 조회 조건을 JdbcTemplate에 바인딩하고 결과 행을 변경에 사용할 도메인 상태로 매핑한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1389" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num4" value="2.1.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1423" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp4" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1423" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why4" value="PostgreSQL이 같은 트랜잭션에서 대상 행 잠금과 조회를 수행한다. 대상별 잠금은 커밋 또는 롤백까지 유지된다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1423" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num5" value="2.1.2" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1457" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp5" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1457" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why5" value="PersonMemberships가 추가·해제를 적용해 최종 소속이 한 개 이상인지 확인하고 실제 변경분을 반환한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1457" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num6" value="2.1.3" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1491" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp6" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1491" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why6" value="서비스가 검증을 마친 사용자–그룹 소속 변경분을 저장소에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1491" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num7" value="2.1.3.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1525" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp7" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1525" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why7" value="저장소가 추가할 연결과 해제할 연결을 구분해 JdbcTemplate으로 일괄 반영한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1525" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-num8" value="2.1.3.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1559" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp8" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1559" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why8" value="PostgreSQL이 사용자–그룹 소속 행을 추가·삭제한다. 중간에 실패하면 트랜잭션 전체를 롤백한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1559" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-result" value="변경 처리를 마치면 204 응답을 반환한다. 마지막 소속을 없애는 요청은 전체를 취소한다. 변경분이 없거나 롤백되면 로그아웃 요청을 생략한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#45586C;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1632" width="1480" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-title" value="외부 이벤트 3   그룹에 할당할 앱별 역할 조회" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="32" y="1704" width="1500" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-app" value="권한 관리 모듈 · Spring MVC / 서비스" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#C9E1D6;swimlaneFillColor=#F3FAF7;strokeColor=#C9E1D6;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="1770" width="865" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-persist" value="영속성 · Spring JDBC" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#CCDDEB;swimlaneFillColor=#F6FAFD;strokeColor=#CCDDEB;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="1979" width="865" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-portal" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="1836" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-controller" value=":GroupRoleController" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event3-app">
+          <mxGeometry x="94" y="66" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-service" value=":GroupRoleService" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event3-app">
+          <mxGeometry x="579" y="66" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-repo" value=":GroupRoleRepository" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event3-persist">
+          <mxGeometry x="579" y="44" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-jdbc" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event3-persist">
+          <mxGeometry x="94" y="44" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-db" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2023" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-portal-controller" value="3: GET&#xa;/groups/{groupId}/roles" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event3-portal" target="event3-controller">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-controller-service" value="3.1: getRoleOptions(&#xa;groupId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event3-controller" target="event3-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-service-repo" value="3.1.1: findRoleOptions(&#xa;groupId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="event3-service" target="event3-repo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-repo-jdbc" value="3.1.1.1: query(…)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event3-repo" target="event3-jdbc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-jdbc-db" value="3.1.1.1.1: SELECT 앱·역할·권한·할당" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event3-jdbc" target="event3-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-notes" value="메시지별 책임 배정" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="36" y="2107" width="1200" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-num0" value="3" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2148" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-grasp0" value="Controller" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="2148" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-why0" value="Spring Security가 중앙 관리자임을 확인하면 Spring MVC가 요청을 GroupRoleController에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="2148" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-num1" value="3.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2182" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-grasp1" value="High Cohesion" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="2182" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-why1" value="서비스가 화면에 필요한 조회를 조정하고 결과를 컨트롤러로 반환한다. 컨트롤러는 이를 JSON으로 응답한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="2182" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-num2" value="3.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2216" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-grasp2" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="2216" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-why2" value="그룹을 확인하고 등록된 앱별 역할, 각 역할의 권한 코드, 현재 그룹의 할당 여부를 함께 조회한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="2216" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-num3" value="3.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2250" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-grasp3" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="2250" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-why3" value="저장소가 조회 조건을 JdbcTemplate에 바인딩하고 결과 행을 화면에 전달할 조회 결과로 매핑한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="2250" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-num4" value="3.1.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2284" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-grasp4" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="2284" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-why4" value="PostgreSQL에서 앱을 기준으로 역할·권한·그룹 할당을 외부 조인해 역할이 없는 앱과 미할당 역할도 조회한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="2284" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event3-result" value="포털은 앱별 역할과 각 역할의 권한 코드를 표시하고, 그룹에 이미 할당된 역할을 표시한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#45586C;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2323" width="1480" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-title" value="외부 이벤트 4   그룹의 앱 역할 할당 변경" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="32" y="2395" width="1500" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-app" value="권한 관리 모듈 · Spring MVC / 서비스" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#C9E1D6;swimlaneFillColor=#F3FAF7;strokeColor=#C9E1D6;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="2461" width="1265" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-persist" value="영속성 · Spring JDBC" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#CCDDEB;swimlaneFillColor=#F6FAFD;strokeColor=#CCDDEB;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="345" y="2806" width="1265" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-portal" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2527" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-controller" value=":GroupRoleController" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event4-app">
+          <mxGeometry x="94" y="66" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-service" value=":GroupRoleService" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event4-app">
+          <mxGeometry x="579" y="66" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-domain" value=":GroupAppRoles" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#52806C;strokeWidth=1.5;" vertex="1" parent="event4-app">
+          <mxGeometry x="1050" y="66" width="190" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-repo" value=":GroupRoleRepository" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event4-persist">
+          <mxGeometry x="579" y="44" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-jdbc" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event4-persist">
+          <mxGeometry x="94" y="44" width="214" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-db" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#89714D;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="2850" width="180" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-portal-controller" value="4: PATCH&#xa;/groups/{groupId}&#xa;/apps/{appId}/roles" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event4-portal" target="event4-controller">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-controller-service" value="4.1: changeRoles(&#xa;groupId, appId, delta, actorId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event4-controller" target="event4-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-service-repo" value="4.1.1: loadForChange(&#xa;groupId, appId, delta)&#xa;&#xa;4.1.3: saveChanges(&#xa;groupId, appId, changes)&#xa;&#xa;4.1.4: findMemberIds(groupId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="event4-service" target="event4-repo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-repo-jdbc" value="4.1.1.1: query(…)&#xa;&#xa;4.1.3.1: batchUpdate(…)&#xa;&#xa;4.1.4.1: query(…)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event4-repo" target="event4-jdbc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-jdbc-db" value="4.1.1.1.1: SELECT 그룹·앱·역할·할당&#xa;&#xa;4.1.3.1.1: INSERT / DELETE 연결 행&#xa;&#xa;4.1.4.1.1: SELECT 그룹 구성원 ID" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="event4-jdbc" target="event4-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-service-domain" value="4.1.2: applyRoleChanges(&#xa;appId, delta)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="event4-service" target="event4-domain">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-notes" value="메시지별 책임 배정" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="36" y="2934" width="1200" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num0" value="4" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="2975" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp0" value="Controller" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="2975" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why0" value="Spring Security가 중앙 관리자임을 확인하면 Spring MVC가 요청을 GroupRoleController에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="2975" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num1" value="4.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3009" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp1" value="High Cohesion" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3009" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why1" value="서비스가 @Transactional 경계에서 현재 상태 조회, 변경 규칙 검증, 저장을 조정한다. delta에는 추가할 ID와 해제할 ID가 담긴다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3009" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num2" value="4.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3043" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp2" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3043" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why2" value="대상 그룹을 잠근 뒤 앱과 역할, 현재 할당을 조회한다. 대상이 없으면 변경 요청을 거부한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3043" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num3" value="4.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3077" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp3" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3077" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why3" value="저장소가 조회 조건을 JdbcTemplate에 바인딩하고 결과 행을 변경에 사용할 도메인 상태로 매핑한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3077" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num4" value="4.1.1.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3111" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp4" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3111" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why4" value="PostgreSQL이 같은 트랜잭션에서 대상 행 잠금과 조회를 수행한다. 대상별 잠금은 커밋 또는 롤백까지 유지된다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3111" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num5" value="4.1.2" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3145" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp5" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3145" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why5" value="GroupAppRoles가 요청한 역할이 모두 선택한 앱에 속하는지 확인하고 그 앱의 할당 변경분을 반환한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3145" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num6" value="4.1.3" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3179" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp6" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3179" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why6" value="서비스가 검증을 마친 그룹–앱 역할 할당 변경분을 저장소에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3179" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num7" value="4.1.3.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3213" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp7" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3213" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why7" value="저장소가 추가할 연결과 해제할 연결을 구분해 JdbcTemplate으로 일괄 반영한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3213" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num8" value="4.1.3.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3247" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp8" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3247" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why8" value="PostgreSQL이 그룹–앱 역할 할당 행을 추가·삭제한다. 중간에 실패하면 트랜잭션 전체를 롤백한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3247" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-result" value="변경 처리를 마치면 204 응답을 반환한다. 다른 앱의 역할을 포함한 요청은 전체를 취소한다. 변경분이 없거나 롤백되면 로그아웃 요청을 생략한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#45586C;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3422" width="1480" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-logout-module" value="로그아웃 모듈 · 내부 API" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#CCDDEB;swimlaneFillColor=#F6FAFD;strokeColor=#CCDDEB;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="948" width="290" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-logout" value=":LogoutApi" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event2-logout-module">
+          <mxGeometry x="27" y="44" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-service-logout" value="2.1.4: invalidateForPermissionChange(&#xa;personId, actorId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0.85;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="event2-service" target="event2-logout">
+          <mxGeometry relative="1" as="geometry" x="0.38">
+            <Array as="points">
+              <mxPoint x="1124" y="1019"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="event2-num9" value="2.1.4" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1593" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-grasp9" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="1593" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event2-why9" value="서비스는 실제 변경이 커밋된 뒤 소속이 달라진 사용자 한 명에 대해 대상 ID와 인증된 관리자 ID를 로그아웃 모듈에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="1593" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-logout-module" value="로그아웃 모듈 · 내부 API" style="swimlane;startSize=30;horizontal=1;rounded=0;collapsible=0;align=left;spacingLeft=14;fontSize=14;fontStyle=1;fillColor=#CCDDEB;swimlaneFillColor=#F6FAFD;strokeColor=#CCDDEB;fontColor=#293C49;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="2636" width="290" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-logout" value=":LogoutApi" style="rounded=0;whiteSpace=wrap;align=center;fontFamily=Arial;fontSize=16;fontStyle=4;fillColor=#FFFFFF;strokeColor=#4C728D;strokeWidth=1.5;" vertex="1" parent="event4-logout-module">
+          <mxGeometry x="27" y="44" width="235" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-service-logout" value="4.1.5: invalidateForPermissionChange(&#xa;subjectId, actorId)" style="rounded=0;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#3E5367;fontFamily=Arial;fontSize=13;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;exitX=0.85;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="1" source="event4-service" target="event4-logout">
+          <mxGeometry relative="1" as="geometry" x="0.38">
+            <Array as="points">
+              <mxPoint x="1124" y="2707"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="event4-num9" value="4.1.4" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3281" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp9" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3281" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why9" value="역할 할당 변경분이 있으면 서비스가 커밋 전에 저장소에서 해당 그룹의 구성원 ID 집합을 조회한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3281" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num10" value="4.1.4.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3315" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp10" value="Pure Fabrication" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3315" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why10" value="저장소가 그룹 ID를 조회 조건에 바인딩하고 사용자 ID 집합을 반환한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3315" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num11" value="4.1.4.1.1" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3349" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp11" value="Information Expert" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3349" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why11" value="PostgreSQL이 대상 그룹의 소속 행에서 구성원의 사용자 ID를 조회한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3349" width="1255" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-num12" value="4.1.5" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="3383" width="110" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-grasp12" value="Low Coupling" style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#336887;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="155" y="3383" width="180" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="event4-why12" value="서비스는 실제 변경이 커밋된 뒤 해당 그룹 구성원마다 대상 ID와 인증된 관리자 ID를 로그아웃 모듈에 전달한다." style="text;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#23354A;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="334" y="3383" width="1255" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dcd" name="dcd">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="2350" pageHeight="1945" guides="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="사용자 그룹 소속과 그룹의 앱 역할 관리" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#203B50;">
+          <mxGeometry x="32" y="12" width="1900" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="설계 클래스 다이어그램   ·   중앙 관리자의 조회 및 변경 요청을 처리하는 Spring MVC · JDBC 설계" vertex="1" parent="1" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="32" y="64" width="2100" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="application" value="권한 관리 API와 영속성" vertex="1" parent="1" style="swimlane;horizontal=1;startSize=33;collapsible=0;rounded=0;align=left;spacingLeft=14;fontStyle=1;fontSize=15;fillColor=#C7DAE9;swimlaneFillColor=#F4F8FC;strokeColor=#C7DAE9;fontColor=#234359;">
+          <mxGeometry x="28" y="115" width="2294" height="875" as="geometry"/>
+        </mxCell>
+        <mxCell id="domain" value="권한 관리 도메인" vertex="1" parent="1" style="swimlane;horizontal=1;startSize=33;collapsible=0;rounded=0;align=left;spacingLeft=14;fontStyle=1;fontSize=15;fillColor=#C7DED3;swimlaneFillColor=#F4FAF7;strokeColor=#C7DED3;fontColor=#234359;">
+          <mxGeometry x="28" y="1010" width="2294" height="603" as="geometry"/>
+        </mxCell>
+        <mxCell id="types" value="요청·응답과 변경분에 사용하는 값 타입" vertex="1" parent="1" style="swimlane;horizontal=1;startSize=33;collapsible=0;rounded=0;align=left;spacingLeft=14;fontStyle=1;fontSize=15;fillColor=#C7DAE9;swimlaneFillColor=#F4F8FC;strokeColor=#C7DAE9;fontColor=#234359;">
+          <mxGeometry x="28" y="1635" width="2294" height="282" as="geometry"/>
+        </mxCell>
+        <mxCell id="portal" value="«외부 액터»&#10;AdminPortal" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#9B876D;fontColor=#17384B;">
+          <mxGeometry x="977" y="63" width="330" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-ctrl" value="«RestController»&#10;PersonGroupController" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="27" y="49" width="520" height="156" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-ctrl-attr" value="− service: PersonGroupService" vertex="1" parent="pg-ctrl" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="520" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-ctrl-divider" value="" vertex="1" parent="pg-ctrl" style="shape=line;strokeColor=#6487A4;">
+          <mxGeometry x="0" y="83" width="520" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-ctrl-ops" value="+ getGroupOptions(personId: PersonId): List&lt;GroupOption&gt;&#xa;+ changeGroups(personId: PersonId,&#xa;    delta: IdDelta&lt;GroupId&gt;, actorId: String): void" vertex="1" parent="pg-ctrl" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="84" width="520" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-svc" value="«Service»&#10;PersonGroupService" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="27" y="445" width="520" height="179" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-svc-attr" value="− repository: PersonGroupRepository&#xa;− logoutApi: LogoutApi" vertex="1" parent="pg-svc" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="520" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-svc-divider" value="" vertex="1" parent="pg-svc" style="shape=line;strokeColor=#6487A4;">
+          <mxGeometry x="0" y="106" width="520" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-svc-ops" value="+ getGroupOptions(personId: PersonId): List&lt;GroupOption&gt;&#xa;+ changeGroups(personId: PersonId,&#xa;    delta: IdDelta&lt;GroupId&gt;, actorId: String): void" vertex="1" parent="pg-svc" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="107" width="520" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-repo" value="«Repository»&#10;PersonGroupRepository" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="607" y="423" width="520" height="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-repo-attr" value="− jdbc: JdbcTemplate" vertex="1" parent="pg-repo" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="520" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-repo-divider" value="" vertex="1" parent="pg-repo" style="shape=line;strokeColor=#6487A4;">
+          <mxGeometry x="0" y="83" width="520" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-repo-ops" value="+ findGroupOptions(personId: PersonId): List&lt;GroupOption&gt;&#10;+ loadForChange(personId: PersonId,&#10;    delta: IdDelta&lt;GroupId&gt;): PersonMemberships&#10;+ saveChanges(personId: PersonId,&#10;    changes: IdDelta&lt;GroupId&gt;): void" vertex="1" parent="pg-repo" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="84" width="520" height="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-http" edge="1" parent="1" source="portal" target="pg-ctrl" value="① GET · ② PATCH" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.3;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="pg-call" edge="1" parent="1" source="pg-ctrl" target="pg-svc" value="요청 위임" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="pg-store" edge="1" parent="1" source="pg-svc" target="pg-repo" value="조회&#10;저장" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="pg-jdbc" edge="1" parent="1" source="pg-repo" target="jdbc" value="SQL 실행" style="edgeStyle=none;rounded=0;exitX=0.6;exitY=0;entryX=0.2;entryY=1;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="gr-ctrl" value="«RestController»&#10;GroupRoleController" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="1744" y="49" width="520" height="156" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-ctrl-attr" value="− service: GroupRoleService" vertex="1" parent="gr-ctrl" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="520" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-ctrl-divider" value="" vertex="1" parent="gr-ctrl" style="shape=line;strokeColor=#6487A4;">
+          <mxGeometry x="0" y="83" width="520" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-ctrl-ops" value="+ getRoleOptions(groupId: GroupId): List&lt;AppRoleOptions&gt;&#xa;+ changeRoles(groupId: GroupId, appId: ClientId,&#xa;    delta: IdDelta&lt;RoleId&gt;, actorId: String): void" vertex="1" parent="gr-ctrl" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="84" width="520" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-svc" value="«Service»&#10;GroupRoleService" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="1744" y="445" width="520" height="179" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-svc-attr" value="− repository: GroupRoleRepository&#xa;− logoutApi: LogoutApi" vertex="1" parent="gr-svc" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="520" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-svc-divider" value="" vertex="1" parent="gr-svc" style="shape=line;strokeColor=#6487A4;">
+          <mxGeometry x="0" y="106" width="520" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-svc-ops" value="+ getRoleOptions(groupId: GroupId): List&lt;AppRoleOptions&gt;&#xa;+ changeRoles(groupId: GroupId, appId: ClientId,&#xa;    delta: IdDelta&lt;RoleId&gt;, actorId: String): void" vertex="1" parent="gr-svc" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="107" width="520" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-repo" value="«Repository»&#10;GroupRoleRepository" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="1170" y="423" width="520" height="221" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-repo-attr" value="− jdbc: JdbcTemplate" vertex="1" parent="gr-repo" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="520" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-repo-divider" value="" vertex="1" parent="gr-repo" style="shape=line;strokeColor=#6487A4;">
+          <mxGeometry x="0" y="83" width="520" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-repo-ops" value="+ findRoleOptions(groupId: GroupId): List&lt;AppRoleOptions&gt;&#xa;+ loadForChange(groupId: GroupId, appId: ClientId,&#xa;    delta: IdDelta&lt;RoleId&gt;): GroupAppRoles&#xa;+ saveChanges(groupId: GroupId, appId: ClientId,&#xa;    changes: IdDelta&lt;RoleId&gt;): void&#xa;+ findMemberIds(groupId: GroupId): Set&lt;PersonId&gt;" vertex="1" parent="gr-repo" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="84" width="520" height="137" as="geometry"/>
+        </mxCell>
+        <mxCell id="gr-http" edge="1" parent="1" source="portal" target="gr-ctrl" value="③ GET · ④ PATCH" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.3;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="gr-call" edge="1" parent="1" source="gr-ctrl" target="gr-svc" value="요청 위임" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="gr-store" edge="1" parent="1" source="gr-svc" target="gr-repo" value="조회&#10;저장" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="gr-jdbc" edge="1" parent="1" source="gr-repo" target="jdbc" value="SQL 실행" style="edgeStyle=none;rounded=0;exitX=0.4;exitY=0;entryX=0.8;entryY=1;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="jdbc" value="«Spring JDBC»&#10;JdbcTemplate" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="932" y="229" width="395" height="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="jdbc-ops" value="+ query(…): List&lt;T&gt;&#10;+ batchUpdate(…): int[]" vertex="1" parent="jdbc" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="395" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="«데이터베이스»&#10;PostgreSQL" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#9B876D;fontColor=#17384B;">
+          <mxGeometry x="1437" y="238" width="212" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="sql" edge="1" parent="1" source="jdbc" target="db" value="JDBC" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.38;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="policy" value="{접근 제약}  Spring Security가 네 요청에서 중앙 관리자 여부를 확인한다. 변경 요청의 actorId는 인증된 관리자의 ID다." vertex="1" parent="application" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="485" y="808" width="640" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="tx" value="{트랜잭션}  변경 서비스는 대상 사용자 또는 그룹을 잠근 뒤 검증과 저장을 한 트랜잭션으로 처리한다." vertex="1" parent="application" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="1135" y="808" width="820" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="members" value="PersonMemberships" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="37" y="85" width="555" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="members-attr" value="− person: Person&#10;− groups: Set&lt;Group&gt;" vertex="1" parent="members" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="555" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="members-divider" value="" vertex="1" parent="members" style="shape=line;strokeColor=#628B78;">
+          <mxGeometry x="0" y="87" width="555" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="members-ops" value="+ applyGroupChanges(delta: IdDelta&lt;GroupId&gt;): IdDelta&lt;GroupId&gt;" vertex="1" parent="members" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="88" width="555" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="assign" value="GroupAppRoles" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="1602" y="75" width="656" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="assign-attr" value="− group: Group&#10;− app: ClientApp&#10;− assignedRoles: Set&lt;Role&gt;&#10;− requestedRoles: Set&lt;Role&gt;" vertex="1" parent="assign" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="656" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="assign-divider" value="" vertex="1" parent="assign" style="shape=line;strokeColor=#628B78;">
+          <mxGeometry x="0" y="127" width="656" height="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="assign-ops" value="+ applyRoleChanges(appId: ClientId, delta: IdDelta&lt;RoleId&gt;): IdDelta&lt;RoleId&gt;" vertex="1" parent="assign" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="128" width="656" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="apply-members" edge="1" parent="1" source="pg-svc" target="members" value="소속 변경 검증" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.45;entryY=0;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0.55" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="apply-roles" edge="1" parent="1" source="gr-svc" target="assign" value="역할 변경 검증" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.61;entryY=0;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0.55" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="person" value="Person" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="32" y="370" width="250" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="person-attr" value="− personId: PersonId" vertex="1" parent="person" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="250" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="group" value="Group" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="552" y="370" width="250" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="group-attr" value="− groupId: GroupId&#10;− name: String" vertex="1" parent="group" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="250" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="app" value="ClientApp" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="982" y="370" width="260" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="app-attr" value="− clientId: ClientId&#10;− name: String" vertex="1" parent="app" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="260" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="role" value="Role" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="1482" y="370" width="260" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="role-attr" value="− roleId: RoleId&#10;− name: String" vertex="1" parent="role" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="260" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="perm" value="Permission" vertex="1" parent="domain" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#628B78;fontColor=#17384B;">
+          <mxGeometry x="1982" y="370" width="270" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="perm-attr" value="− code: String" vertex="1" parent="perm" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="270" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="owner" edge="1" parent="1" source="members" target="person" value="사용자 1" style="edgeStyle=none;rounded=0;exitX=0.28;exitY=1;entryX=0.5;entryY=0;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="member" edge="1" parent="1" source="members" target="group" value="소속 그룹 1..*" style="edgeStyle=none;rounded=0;exitX=0.78;exitY=1;entryX=0.5;entryY=0;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="grp" edge="1" parent="1" source="assign" target="group" value="대상 그룹 1" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.65;entryX=0.8;entryY=0;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="-0.1" as="geometry"><Array as="points"><mxPoint x="780" y="1045"/><mxPoint x="780" y="1155"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="target-app" edge="1" parent="1" source="assign" target="app" value="대상 앱 1" style="edgeStyle=none;rounded=0;exitX=0.2;exitY=1;entryX=0.5;entryY=0;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="roles" edge="1" parent="1" source="assign" target="role" value="할당된 역할 0..*" style="edgeStyle=none;rounded=0;exitX=0.55;exitY=1;entryX=0.62;entryY=0;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="role-app" edge="1" parent="1" source="role" target="app" value="소속 앱 1" style="edgeStyle=none;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="role-perm" edge="1" parent="1" source="role" target="perm" value="포함 권한 1..*" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="perm-app" edge="1" parent="1" source="perm" target="app" value="등록된 앱 1" style="edgeStyle=none;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"><Array as="points"><mxPoint x="2145" y="1380"/><mxPoint x="1140" y="1380"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="rules" value="{소속}  변경 후 그룹이 하나 이상이어야 한다.       {할당}  요청된 모든 역할은 대상 앱에 속해야 하며, 해당 앱의 역할은 모두 해제할 수 있다." vertex="1" parent="domain" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="32" y="545" width="2200" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="delta" value="IdDelta&lt;T&gt;" vertex="1" parent="types" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="32" y="65" width="380" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="delta-attr" value="+ added: Set&lt;T&gt;&#10;+ removed: Set&lt;T&gt;" vertex="1" parent="delta" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="380" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="gopt" value="GroupOption" vertex="1" parent="types" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="582" y="65" width="350" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="gopt-attr" value="+ group: Group&#10;+ member: boolean" vertex="1" parent="gopt" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="350" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="aopt" value="AppRoleOptions" vertex="1" parent="types" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="1072" y="65" width="400" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="aopt-attr" value="+ app: ClientApp&#10;+ roles: List&lt;RoleOption&gt;" vertex="1" parent="aopt" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="400" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="ropt" value="RoleOption" vertex="1" parent="types" style="swimlane;startSize=36;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="1812" y="65" width="435" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="ropt-attr" value="+ role: Role&#10;+ permissionCodes: Set&lt;String&gt;&#10;+ assigned: boolean" vertex="1" parent="ropt" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="36" width="435" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="option-roles" edge="1" parent="1" source="aopt" target="ropt" value="역할 선택 항목 0..*" style="edgeStyle=none;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=0;endArrow=none;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="result-types" value="GET은 현재 배정 여부를 포함한 목록을 반환한다. PATCH는 요청한 ID 변경분을 도메인 규칙으로 검증하고, 실제로 달라진 연결만 저장한 뒤 204로 응답한다." vertex="1" parent="types" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="27" y="212" width="2180" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="logout-api" value="«로그아웃 모듈 · 내부 API»&#xa;LogoutApi" vertex="1" parent="application" style="swimlane;startSize=52;horizontal=1;collapsible=0;rounded=0;whiteSpace=wrap;align=center;verticalAlign=middle;swimlaneLine=1;fontStyle=1;fontFamily=Arial;fontSize=16;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#6487A4;fontColor=#17384B;">
+          <mxGeometry x="817" y="667" width="660" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="logout-ops" value="+ invalidateForPermissionChange(subjectId: PersonId, actorId: String): void" vertex="1" parent="logout-api" style="text;strokeColor=none;fillColor=none;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=6;fontFamily=Arial;fontSize=14;fontStyle=0;fontColor=#203B50;">
+          <mxGeometry x="0" y="52" width="660" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="pg-logout" edge="1" parent="1" source="pg-svc" target="logout-api" value="커밋 후 세션 무효화 요청" style="edgeStyle=none;rounded=0;exitX=0.8;exitY=1;entryX=0;entryY=0.5;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0.28" as="geometry">
+            <Array as="points">
+              <mxPoint x="471" y="830"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gr-logout" edge="1" parent="1" source="gr-svc" target="logout-api" value="커밋 후 세션 무효화 요청" style="edgeStyle=none;rounded=0;exitX=0.2;exitY=1;entryX=1;entryY=0.5;dashed=1;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#506B7D;fontSize=13;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" x="0.28" as="geometry">
+            <Array as="points">
+              <mxPoint x="1876" y="830"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sequence" name="sequence">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="2640" pageHeight="5003" guides="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="권한 관리 요청의 처리 순서" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=28;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="35" y="18" width="2200" height="46" as="geometry"/></mxCell>
+        <mxCell id="access" value="네 요청은 모두 Spring Security가 인증된 중앙 관리자임을 확인한 뒤 컨트롤러에 전달한다. 일반 사용자의 요청은 403으로 종료한다. 실선은 호출, 점선은 반환이다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="35" y="68" width="2180" height="36" as="geometry"/></mxCell>
+        <mxCell id="e1-panel" value="" style="rounded=0;strokeColor=#B9C8D1;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="20" y="119" width="2260" height="721" as="geometry"/></mxCell>
+        <mxCell id="e1-title" value="1   사용자의 소속 그룹 조회" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="127" width="1850" height="40" as="geometry"/></mxCell>
+        <mxCell id="e1-scope" value="선택 가능한 그룹을 조회하고, 사용자가 현재 소속된 그룹을 표시한다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="167" width="2120" height="32" as="geometry"/></mxCell>
+        <mxCell id="e1-portal" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="207" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e1-portal-head" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e1-portal"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e1-portal-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e1-portal"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1-ctrl" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="433" y="207" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e1-ctrl-head" value=":PersonGroupController" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e1-ctrl"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e1-ctrl-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e1-ctrl"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1-svc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="836" y="207" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e1-svc-head" value=":PersonGroupService" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e1-svc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e1-svc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e1-svc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1-repo" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1239" y="207" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e1-repo-head" value=":PersonGroupRepository" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e1-repo"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e1-repo-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e1-repo"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1-jdbc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1642" y="207" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e1-jdbc-head" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#6588A5;fillColor=#EAF3F9;fontColor=#1D3849;" vertex="1" parent="e1-jdbc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e1-jdbc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e1-jdbc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1-db" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="2045" y="207" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e1-db-head" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e1-db"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e1-db-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e1-db"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e1-ctrl-active0" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="539" y="307" width="8" height="423" as="geometry"/></mxCell>
+        <mxCell id="e1-svc-active1" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="942" y="354" width="8" height="329" as="geometry"/></mxCell>
+        <mxCell id="e1-repo-active2" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1345" y="401" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e1-jdbc-active3" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1748" y="448" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e1-db-active4" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="495" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e1-msg0" value="GET /persons/{personId}/groups" edge="1" parent="1" source="e1-portal" target="e1-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.18214936;entryY=0.18214936;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg1" value="getGroupOptions(personId)" edge="1" parent="1" source="e1-ctrl" target="e1-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.26775956;entryY=0.26775956;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg2" value="findGroupOptions(personId)" edge="1" parent="1" source="e1-svc" target="e1-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.35336976;entryY=0.35336976;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg3" value="query(…)" edge="1" parent="1" source="e1-repo" target="e1-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.43897996;entryY=0.43897996;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg4" value="사용자·그룹·현재 소속 조회" edge="1" parent="1" source="e1-jdbc" target="e1-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.52459016;entryY=0.52459016;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg5" value="조회 행" edge="1" parent="1" source="e1-db" target="e1-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.61020036;entryY=0.61020036;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg6" value="매핑된 조회 결과" edge="1" parent="1" source="e1-jdbc" target="e1-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.69581056;entryY=0.69581056;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg7" value="List&lt;GroupOption&gt;" edge="1" parent="1" source="e1-repo" target="e1-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.78142077;entryY=0.78142077;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg8" value="List&lt;GroupOption&gt;" edge="1" parent="1" source="e1-svc" target="e1-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.86703097;entryY=0.86703097;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-msg9" value="200 OK · List&lt;GroupOption&gt;" edge="1" parent="1" source="e1-ctrl" target="e1-portal" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.95264117;entryY=0.95264117;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e1-result" value="포털은 반환된 그룹 목록에서 현재 소속 그룹을 선택 상태로 표시한다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="47" y="776" width="2130" height="41" as="geometry"/></mxCell>
+        <mxCell id="e2-panel" value="" style="rounded=0;strokeColor=#B9C8D1;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="20" y="870" width="2596" height="1520" as="geometry"/></mxCell>
+        <mxCell id="e2-title" value="2   사용자의 소속 그룹 변경" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="878" width="1850" height="40" as="geometry"/></mxCell>
+        <mxCell id="e2-scope" value="변경 서비스의 트랜잭션은 최신 상태와 대상 행 잠금 조회부터 커밋 또는 롤백까지 이어진다.  actorId는 인증된 중앙 관리자의 ID다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="918" width="2120" height="32" as="geometry"/></mxCell>
+        <mxCell id="e2-alt" value="" style="rounded=0;strokeColor=#728996;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="39" y="1463" width="2558" height="847" as="geometry"/></mxCell>
+        <mxCell id="e2-tag" value="alt" style="rounded=0;fontStyle=1;fontSize=14;fillColor=#EDF2F5;strokeColor=#728996;" vertex="1" parent="1"><mxGeometry x="39" y="1463" width="50" height="27" as="geometry"/></mxCell>
+        <mxCell id="e2-portal" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-portal-head" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e2-portal"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-portal-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-portal"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-ctrl" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="366" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-ctrl-head" value=":PersonGroupController" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e2-ctrl"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-ctrl-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-ctrl"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-svc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="702" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-svc-head" value=":PersonGroupService" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e2-svc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-svc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-svc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-dom" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1374" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-dom-head" value=":PersonMemberships" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e2-dom"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-dom-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-dom"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-repo" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1709" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-repo-head" value=":PersonGroupRepository" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e2-repo"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-repo-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-repo"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-jdbc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="2045" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-jdbc-head" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#6588A5;fillColor=#EAF3F9;fontColor=#1D3849;" vertex="1" parent="e2-jdbc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-jdbc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-jdbc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-db" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="2381" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-db-head" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e2-db"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-db-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-db"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-ctrl-active0" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="472" y="1058" width="8" height="1222" as="geometry"/></mxCell>
+        <mxCell id="e2-svc-active1" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="808" y="1105" width="8" height="1128" as="geometry"/></mxCell>
+        <mxCell id="e2-repo-active2" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1815" y="1152" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e2-jdbc-active3" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="1199" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e2-db-active4" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2487" y="1246" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e2-repo-active11" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1815" y="1575" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e2-jdbc-active12" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="1622" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e2-db-active13" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2487" y="1669" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e2-msg0" value="PATCH /persons/{personId}/groups&#10;추가·해제할 ID" edge="1" parent="1" source="e2-portal" target="e2-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.07418398;entryY=0.07418398;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg1" value="changeGroups(personId, delta, actorId)" edge="1" parent="1" source="e2-ctrl" target="e2-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.10905045;entryY=0.10905045;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg2" value="loadForChange(personId, delta)" edge="1" parent="1" source="e2-svc" target="e2-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.14391691;entryY=0.14391691;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg3" value="query(…)" edge="1" parent="1" source="e2-repo" target="e2-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.17878338;entryY=0.17878338;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg4" value="사용자 행 잠금 후 그룹·소속 조회" edge="1" parent="1" source="e2-jdbc" target="e2-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.21364985;entryY=0.21364985;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg5" value="조회 행" edge="1" parent="1" source="e2-db" target="e2-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.24851632;entryY=0.24851632;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg6" value="매핑된 상태" edge="1" parent="1" source="e2-jdbc" target="e2-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.28338279;entryY=0.28338279;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg7" value="PersonMemberships" edge="1" parent="1" source="e2-repo" target="e2-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.31824926;entryY=0.31824926;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg8" value="applyGroupChanges(delta)" edge="1" parent="1" source="e2-svc" target="e2-dom" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.35311573;entryY=0.35311573;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-guard-9" value="[최종 소속 그룹이 하나 이상]" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="100" y="1466" width="840" height="28" as="geometry"/></mxCell>
+        <mxCell id="e2-msg10" value="changes: IdDelta&lt;GroupId&gt;" edge="1" parent="1" source="e2-dom" target="e2-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.42284866;entryY=0.42284866;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg11" value="saveChanges(personId, changes)" edge="1" parent="1" source="e2-svc" target="e2-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.45771513;entryY=0.45771513;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg12" value="batchUpdate(…)" edge="1" parent="1" source="e2-repo" target="e2-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.49258160;entryY=0.49258160;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg13" value="사용자–그룹 연결 추가·해제" edge="1" parent="1" source="e2-jdbc" target="e2-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.52744807;entryY=0.52744807;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg14" value="반영 건수" edge="1" parent="1" source="e2-db" target="e2-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.56231454;entryY=0.56231454;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg15" value="int[]" edge="1" parent="1" source="e2-jdbc" target="e2-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.59718101;entryY=0.59718101;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg16" value="저장 완료" edge="1" parent="1" source="e2-repo" target="e2-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.63204748;entryY=0.63204748;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg17" value="변경 처리 완료" edge="1" parent="1" source="e2-svc" target="e2-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.80637982;entryY=0.80637982;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg18" value="204 No Content" edge="1" parent="1" source="e2-ctrl" target="e2-portal" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.84124629;entryY=0.84124629;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-divider" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="39" y="2120" as="sourcePoint"/><mxPoint x="2597" y="2120" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-guard-19" value="[마지막 소속 그룹 해제]" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="100" y="2124" width="840" height="28" as="geometry"/></mxCell>
+        <mxCell id="e2-msg20" value="도메인 규칙 위반" edge="1" parent="1" source="e2-dom" target="e2-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.91097923;entryY=0.91097923;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg21" value="롤백 · 변경 거부" edge="1" parent="1" source="e2-svc" target="e2-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.94584570;entryY=0.94584570;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-msg22" value="변경 거부 응답" edge="1" parent="1" source="e2-ctrl" target="e2-portal" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.98071217;entryY=0.98071217;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-result" value="대상이 존재하지 않거나 저장 중 오류가 발생해도 변경 트랜잭션은 롤백된다. 실제 변경이 커밋된 경우, 로그아웃 모듈은 대상자의 각 활성 세션에 PERMISSION_CHANGED 사유로 기존 감사 기록, 토큰 폐기, 참여 앱별 백채널 통지를 수행한다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="47" y="2326" width="2130" height="41" as="geometry"/></mxCell>
+        <mxCell id="e3-panel" value="" style="rounded=0;strokeColor=#B9C8D1;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="20" y="2420" width="2260" height="721" as="geometry"/></mxCell>
+        <mxCell id="e3-title" value="3   그룹의 앱별 역할 조회" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="2428" width="1850" height="40" as="geometry"/></mxCell>
+        <mxCell id="e3-scope" value="현재 할당 여부와 권한 코드를 앱별로 반환한다. 역할이 없는 연동 앱도 목록에 포함한다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="2468" width="2120" height="32" as="geometry"/></mxCell>
+        <mxCell id="e3-portal" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="2508" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e3-portal-head" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e3-portal"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e3-portal-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e3-portal"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e3-ctrl" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="433" y="2508" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e3-ctrl-head" value=":GroupRoleController" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e3-ctrl"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e3-ctrl-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e3-ctrl"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e3-svc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="836" y="2508" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e3-svc-head" value=":GroupRoleService" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e3-svc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e3-svc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e3-svc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e3-repo" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1239" y="2508" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e3-repo-head" value=":GroupRoleRepository" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e3-repo"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e3-repo-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e3-repo"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e3-jdbc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1642" y="2508" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e3-jdbc-head" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#6588A5;fillColor=#EAF3F9;fontColor=#1D3849;" vertex="1" parent="e3-jdbc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e3-jdbc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e3-jdbc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e3-db" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="2045" y="2508" width="220" height="549" as="geometry"/></mxCell>
+        <mxCell id="e3-db-head" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e3-db"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e3-db-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e3-db"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="549" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e3-ctrl-active0" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="539" y="2608" width="8" height="423" as="geometry"/></mxCell>
+        <mxCell id="e3-svc-active1" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="942" y="2655" width="8" height="329" as="geometry"/></mxCell>
+        <mxCell id="e3-repo-active2" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1345" y="2702" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e3-jdbc-active3" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1748" y="2749" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e3-db-active4" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="2796" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e3-msg0" value="GET /groups/{groupId}/roles" edge="1" parent="1" source="e3-portal" target="e3-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.18214936;entryY=0.18214936;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg1" value="getRoleOptions(groupId)" edge="1" parent="1" source="e3-ctrl" target="e3-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.26775956;entryY=0.26775956;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg2" value="findRoleOptions(groupId)" edge="1" parent="1" source="e3-svc" target="e3-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.35336976;entryY=0.35336976;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg3" value="query(…)" edge="1" parent="1" source="e3-repo" target="e3-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.43897996;entryY=0.43897996;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg4" value="앱·역할·권한·현재 할당 조회" edge="1" parent="1" source="e3-jdbc" target="e3-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.52459016;entryY=0.52459016;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg5" value="조회 행" edge="1" parent="1" source="e3-db" target="e3-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.61020036;entryY=0.61020036;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg6" value="매핑된 조회 결과" edge="1" parent="1" source="e3-jdbc" target="e3-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.69581056;entryY=0.69581056;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg7" value="List&lt;AppRoleOptions&gt;" edge="1" parent="1" source="e3-repo" target="e3-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.78142077;entryY=0.78142077;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg8" value="List&lt;AppRoleOptions&gt;" edge="1" parent="1" source="e3-svc" target="e3-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.86703097;entryY=0.86703097;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-msg9" value="200 OK · List&lt;AppRoleOptions&gt;" edge="1" parent="1" source="e3-ctrl" target="e3-portal" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.95264117;entryY=0.95264117;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e3-result" value="포털은 각 앱 아래에 역할과 권한 코드를 표시하고 이미 할당된 역할을 선택 상태로 표시한다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="47" y="3077" width="2130" height="41" as="geometry"/></mxCell>
+        <mxCell id="e4-panel" value="" style="rounded=0;strokeColor=#B9C8D1;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="20" y="3171" width="2596" height="1802" as="geometry"/></mxCell>
+        <mxCell id="e4-title" value="4   그룹의 앱 역할 할당 변경" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=23;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="3179" width="1850" height="40" as="geometry"/></mxCell>
+        <mxCell id="e4-scope" value="변경 서비스의 트랜잭션은 최신 상태와 대상 행 잠금 조회부터 커밋 또는 롤백까지 이어진다.  actorId는 인증된 중앙 관리자의 ID다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="40" y="3219" width="2120" height="32" as="geometry"/></mxCell>
+        <mxCell id="e4-alt" value="" style="rounded=0;strokeColor=#728996;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="39" y="3764" width="2558" height="1129" as="geometry"/></mxCell>
+        <mxCell id="e4-tag" value="alt" style="rounded=0;fontStyle=1;fontSize=14;fillColor=#EDF2F5;strokeColor=#728996;" vertex="1" parent="1"><mxGeometry x="39" y="3764" width="50" height="27" as="geometry"/></mxCell>
+        <mxCell id="e4-portal" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="30" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-portal-head" value=":AdminPortal" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e4-portal"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-portal-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-portal"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-ctrl" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="366" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-ctrl-head" value=":GroupRoleController" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e4-ctrl"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-ctrl-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-ctrl"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-svc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="702" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-svc-head" value=":GroupRoleService" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e4-svc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-svc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-svc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-dom" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1374" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-dom-head" value=":GroupAppRoles" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e4-dom"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-dom-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-dom"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-repo" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1709" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-repo-head" value=":GroupRoleRepository" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e4-repo"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-repo-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-repo"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-jdbc" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="2045" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-jdbc-head" value=":JdbcTemplate" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#6588A5;fillColor=#EAF3F9;fontColor=#1D3849;" vertex="1" parent="e4-jdbc"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-jdbc-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-jdbc"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-db" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="2381" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-db-head" value=":PostgreSQL" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#938260;fillColor=#F6F1E7;fontColor=#1D3849;" vertex="1" parent="e4-db"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-db-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-db"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-ctrl-active0" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="472" y="3359" width="8" height="1504" as="geometry"/></mxCell>
+        <mxCell id="e4-svc-active1" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="808" y="3406" width="8" height="1410" as="geometry"/></mxCell>
+        <mxCell id="e4-repo-active2" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1815" y="3453" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e4-jdbc-active3" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="3500" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e4-db-active4" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2487" y="3547" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e4-repo-active11" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1815" y="3876" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e4-jdbc-active12" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="3923" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e4-db-active13" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2487" y="3970" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e4-msg0" value="PATCH /groups/{groupId}/apps/{appId}/roles&#10;추가·해제할 ID" edge="1" parent="1" source="e4-portal" target="e4-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.06134969;entryY=0.06134969;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg1" value="changeRoles(groupId, appId, delta, actorId)" edge="1" parent="1" source="e4-ctrl" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.09018405;entryY=0.09018405;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg2" value="loadForChange(groupId, appId, delta)" edge="1" parent="1" source="e4-svc" target="e4-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.11901840;entryY=0.11901840;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg3" value="query(…)" edge="1" parent="1" source="e4-repo" target="e4-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.14785276;entryY=0.14785276;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg4" value="그룹 행 잠금 후 앱·역할·할당 조회" edge="1" parent="1" source="e4-jdbc" target="e4-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.17668712;entryY=0.17668712;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg5" value="조회 행" edge="1" parent="1" source="e4-db" target="e4-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.20552147;entryY=0.20552147;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg6" value="매핑된 상태" edge="1" parent="1" source="e4-jdbc" target="e4-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.23435583;entryY=0.23435583;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg7" value="GroupAppRoles" edge="1" parent="1" source="e4-repo" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.26319018;entryY=0.26319018;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg8" value="applyRoleChanges(appId, delta)" edge="1" parent="1" source="e4-svc" target="e4-dom" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.29202454;entryY=0.29202454;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-guard-9" value="[모든 요청 역할이 대상 앱에 속함]" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="100" y="3767" width="840" height="28" as="geometry"/></mxCell>
+        <mxCell id="e4-msg10" value="changes: IdDelta&lt;RoleId&gt;" edge="1" parent="1" source="e4-dom" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.34969325;entryY=0.34969325;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg11" value="saveChanges(groupId, appId, changes)" edge="1" parent="1" source="e4-svc" target="e4-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.37852761;entryY=0.37852761;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg12" value="batchUpdate(…)" edge="1" parent="1" source="e4-repo" target="e4-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.40736196;entryY=0.40736196;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg13" value="그룹–앱 역할 연결 추가·해제" edge="1" parent="1" source="e4-jdbc" target="e4-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.43619632;entryY=0.43619632;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg14" value="반영 건수" edge="1" parent="1" source="e4-db" target="e4-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.46503067;entryY=0.46503067;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg15" value="int[]" edge="1" parent="1" source="e4-jdbc" target="e4-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.49386503;entryY=0.49386503;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg16" value="저장 완료" edge="1" parent="1" source="e4-repo" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.52269939;entryY=0.52269939;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg17" value="변경 처리 완료" edge="1" parent="1" source="e4-svc" target="e4-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.83987730;entryY=0.83987730;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg18" value="204 No Content" edge="1" parent="1" source="e4-ctrl" target="e4-portal" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.86871166;entryY=0.86871166;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-divider" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="39" y="4703" as="sourcePoint"/><mxPoint x="2597" y="4703" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-guard-19" value="[다른 앱의 역할이 포함됨]" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="100" y="4707" width="840" height="28" as="geometry"/></mxCell>
+        <mxCell id="e4-msg20" value="도메인 규칙 위반" edge="1" parent="1" source="e4-dom" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.92638037;entryY=0.92638037;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg21" value="롤백 · 변경 거부" edge="1" parent="1" source="e4-svc" target="e4-ctrl" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.95521472;entryY=0.95521472;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-msg22" value="변경 거부 응답" edge="1" parent="1" source="e4-ctrl" target="e4-portal" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.98404908;entryY=0.98404908;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-result" value="대상이 존재하지 않거나 저장 중 오류가 발생해도 변경 트랜잭션은 롤백된다. 실제 변경이 커밋된 경우, 로그아웃 모듈은 대상자의 각 활성 세션에 PERMISSION_CHANGED 사유로 기존 감사 기록, 토큰 폐기, 참여 앱별 백채널 통지를 수행한다." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=0;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="47" y="4909" width="2130" height="41" as="geometry"/></mxCell>
+        <mxCell id="e2-logout" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1038" y="958" width="220" height="1348" as="geometry"/></mxCell>
+        <mxCell id="e2-logout-head" value=":LogoutApi" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e2-logout"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e2-logout-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e2-logout"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1348" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e2-logout-fragment" value="" style="rounded=0;strokeColor=#728996;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="669" y="1842" width="637" height="145" as="geometry"/></mxCell>
+        <mxCell id="e2-logout-tag" value="opt" style="rounded=0;fontStyle=1;fontSize=14;fillColor=#EDF2F5;strokeColor=#728996;" vertex="1" parent="1"><mxGeometry x="669" y="1842" width="54" height="27" as="geometry"/></mxCell>
+        <mxCell id="e2-logout-guard" value="[실제 변경 커밋 후]" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="728" y="1842" width="557" height="28" as="geometry"/></mxCell>
+        <mxCell id="e2-logout-active" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1144" y="1904" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e2-invalidate" value="invalidateForPermissionChange(personId, actorId)" edge="1" parent="1" source="e2-svc" target="e2-logout" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.70178042;entryY=0.70178042;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e2-handled" value="세션 무효화 처리 완료" edge="1" parent="1" source="e2-logout" target="e2-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.73664688;entryY=0.73664688;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-logout" value="" style="group;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="1038" y="3259" width="220" height="1630" as="geometry"/></mxCell>
+        <mxCell id="e4-logout-head" value=":LogoutApi" style="rounded=0;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#668F7A;fillColor=#EBF5EF;fontColor=#1D3849;" vertex="1" parent="e4-logout"><mxGeometry x="0" y="0" width="220" height="45" as="geometry"/></mxCell>
+        <mxCell id="e4-logout-line" style="endArrow=none;startArrow=none;dashed=1;strokeColor=#8A9AA6;strokeWidth=1;" edge="1" parent="e4-logout"><mxGeometry relative="1" as="geometry"><mxPoint x="110" y="45" as="sourcePoint"/><mxPoint x="110" y="1630" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="e4-members1" value="[실제 변경분이 있음] findMemberIds(groupId)" edge="1" parent="1" source="e4-svc" target="e4-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.55153374;entryY=0.55153374;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-members2" value="query(…)" edge="1" parent="1" source="e4-repo" target="e4-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.58036810;entryY=0.58036810;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-members3" value="그룹 구성원 ID 조회" edge="1" parent="1" source="e4-jdbc" target="e4-db" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.60920245;entryY=0.60920245;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-members4" value="조회 행" edge="1" parent="1" source="e4-db" target="e4-jdbc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.63803681;entryY=0.63803681;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-members5" value="매핑된 조회 결과" edge="1" parent="1" source="e4-jdbc" target="e4-repo" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.66687117;entryY=0.66687117;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-members6" value="Set&lt;PersonId&gt;" edge="1" parent="1" source="e4-repo" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.69570552;entryY=0.69570552;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-repo-members-active" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1815" y="4158" width="8" height="235" as="geometry"/></mxCell>
+        <mxCell id="e4-jdbc-members-active" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2151" y="4205" width="8" height="141" as="geometry"/></mxCell>
+        <mxCell id="e4-db-members-active" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="2487" y="4252" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e4-logout-fragment" value="" style="rounded=0;strokeColor=#728996;fillColor=none;pointerEvents=0;" vertex="1" parent="1"><mxGeometry x="669" y="4425" width="637" height="145" as="geometry"/></mxCell>
+        <mxCell id="e4-logout-tag" value="loop" style="rounded=0;fontStyle=1;fontSize=14;fillColor=#EDF2F5;strokeColor=#728996;" vertex="1" parent="1"><mxGeometry x="669" y="4425" width="54" height="27" as="geometry"/></mxCell>
+        <mxCell id="e4-logout-guard" value="[실제 변경 커밋 후 · 그룹 구성원 subjectId마다]" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=6;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#233F52;fillColor=none;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="728" y="4425" width="557" height="28" as="geometry"/></mxCell>
+        <mxCell id="e4-logout-active" value="" style="rounded=0;strokeColor=#748C9B;fillColor=#E6EEF2;" vertex="1" parent="1"><mxGeometry x="1144" y="4487" width="8" height="47" as="geometry"/></mxCell>
+        <mxCell id="e4-invalidate" value="invalidateForPermissionChange(subjectId, actorId)" edge="1" parent="1" source="e4-svc" target="e4-logout" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.75337423;entryY=0.75337423;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+        <mxCell id="e4-handled" value="세션 무효화 처리 완료" edge="1" parent="1" source="e4-logout" target="e4-svc" style="edgeStyle=none;rounded=0;exitX=0.5;entryX=0.5;exitY=0.78220859;entryY=0.78220859;exitPerimeter=0;entryPerimeter=0;strokeColor=#3E5669;strokeWidth=1.5;endArrow=open;endFill=0;dashed=1;fontFamily=Arial;fontSize=14;fontColor=#243C4E;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;"><mxGeometry relative="1" as="geometry"><mxPoint x="0" y="-3" as="offset"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

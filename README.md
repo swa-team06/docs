@@ -1,2 +1,12 @@
 # docs
 RUP 문서 및 발표자료 올리는 곳
+
+## 현재 자료 찾아보기
+
+- [설계 현황과 미결 사항](architecture/auth-session-decisions.md): 현재까지 논의한 정책과 보류 안건.
+- 로그인: [시퀀스](design/login/sequence.puml), [제공받은 DCD 원본](design/login/dcd-original.puml), [로그아웃 기준 통일 검토본](design/login/dcd-aligned-review.puml).
+- 로그아웃: [시퀀스](design/logout/sequence.puml), [DCD](design/logout/dcd.puml).
+- [토큰 발급·갱신](design/token/token-generation.drawio), [권한 관리](design/permission/permission-management.drawio): draw.io 원본. 각 파일에 개념 모델, DCD와 시퀀스가 포함되어 있다.
+- [과거 요구사항·설계 참고자료](reference.md): 이전 산출물과 현재 기준과의 차이.
+
+UML은 2026-12-10에 최신 자료로 전달받은 원본이다. 로그인 DCD 통일 검토본은 이 채팅에서 공통 세션 계약을 로그아웃 기준으로 맞춘 수정본이며, 렌더링과 코드 대조는 미실시다. UML의 표현이 현재 논의와 다르면 설계 현황 문서의 결정·미결 상태를 함께 확인한다.

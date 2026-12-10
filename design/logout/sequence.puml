@@ -1,0 +1,153 @@
+@startuml 04_logout_sequence
+skinparam defaultFontName "Noto Sans CJK KR"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam ArrowColor #475569
+skinparam sequenceLifeLineBorderColor #94A3B8
+skinparam sequenceParticipantBorderColor #475569
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ParticipantBackgroundColor<<SS>> #DBEAFE
+skinparam ParticipantBackgroundColor<<AS>> #DBEAFE
+skinparam ParticipantBackgroundColor<<EXT>> #FEF3C7
+skinparam ParticipantBackgroundColor<<PORT>> #F1F5F9
+skinparam ParticipantBackgroundColor<<new>> #ECFDF5
+skinparam sequenceBoxBorderColor #CBD5E1
+skinparam noteBackgroundColor #FFFBEB
+skinparam noteBorderColor #D6D3D1
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 220
+hide stereotype
+autonumber "<b>0."
+
+skinparam ParticipantBackgroundColor<<LOGIN>> #F3E8FF
+
+title 사용자 로그아웃 시퀀스 다이어그램
+
+actor "사용자\n(브라우저)" as U
+box "CILS 중앙 서버" #FAFAFA
+  participant ":LogoutFilter" as LF <<SS>>
+  participant ":SsoLogoutHandler" as SLH <<EXT>>
+  participant "ctx:\nInvalidationContext" as CTX <<new>>
+  participant ":SessionService" as SS
+  participant ":SsoSessionRepository\n(JdbcSsoSessionRepository)" as SR <<PORT>>
+  participant ":InvalidationAuditLogger" as IAL
+  participant "e:AuditEvent" as AE <<new>>
+  participant ":AuditApi" as AA <<PORT>>
+  participant ":TokenRevocationListener" as TRL
+  participant ":SessionTokenRevoker\n(Adapter)" as TS <<PORT>>
+  participant ":SessionAuthorizationIndex\n(CilsJdbcAuthorizationStore)" as SAI <<LOGIN>>
+  participant ":OAuth2AuthorizationService\n(CilsJdbcAuthorizationStore)" as OAS <<LOGIN>>
+  participant ":BackChannel\nLogoutNotifier" as BCN
+  participant ":ClientApi" as CA <<PORT>>
+  participant "n:Logout\nNotification" as PN <<new>>
+  participant ":LogoutNotification\nDispatcher" as LND
+  participant ":JwtEncoder" as JE <<SS>>
+  participant ":CookieClearing\nLogoutHandler" as CCL <<SS>>
+  participant ":SecurityContext\nLogoutHandler" as SCL <<SS>>
+end box
+box "연동 앱 (CILS 외부)" #F8FAFC
+  participant ":BackChannel\nLogoutEndpoint" as BLE
+  participant ":JwtDecoder" as JD <<SS>>
+end box
+
+U -> LF : POST /logout (CSRF 토큰)
+activate LF
+
+== ① 로그아웃 진입 ==
+LF -> SLH : logout(req, res, authentication)
+activate SLH
+note over SLH : HTTP 세션의 CILS_SID에서\nsid를 꺼냄
+SLH -> CTX ** : «create»(USER_LOGOUT,\n본인 personId)
+SLH -> SS : invalidate(sid, ctx)
+activate SS
+
+== ② 세션 무효화 ==
+SS -> SR : invalidateAndLoad(sid)
+activate SR
+note over SR : UPDATE ... SET active=false\nWHERE sid=? AND active=true\n1행 변경 → 세션 조회해 반환\n0행 → null
+SR --> SS : session (이미 비활성이면 null)
+deactivate SR
+
+alt session == null (이미 로그아웃된 세션)
+  note over SS : 후속 처리 없이 종료
+else session ≠ null
+  note over SS : 리스너 호출마다 try-catch:\n예외 시 로그 남기고 다음 리스너 진행
+  SS -> IAL : onInvalidated(session, ctx)
+  activate IAL
+  IAL -> AE ** : «create»(action=USER_LOGOUT, actorId,\ntargetId=personId, outcome=SUCCESS)
+  IAL -> AA : append(e)
+  deactivate IAL
+
+  SS -> TRL : onInvalidated(session, ctx)
+  activate TRL
+  TRL -> TS : revokeAllBySession(sid)
+  activate TS
+  TS -> SAI : findAuthorizationIds(sid)
+  note over SAI : SELECT id FROM oauth2_authorization\nWHERE cils_sid = ?
+  SAI --> TS : ids
+  loop id ∈ ids
+    TS -> OAS : findById(id)
+    OAS --> TS : a
+    opt a ≠ null
+      TS -> OAS : remove(a)
+      note over OAS : 인가 행 + cils_authorization_code\n코드 행 함께 삭제 (cils_sid 연결도 사라짐)
+    end
+  end
+  deactivate TS
+  deactivate TRL
+
+  SS -> BCN : onInvalidated(session, ctx)
+  activate BCN
+  loop clientId ∈ session.participants
+    BCN -> CA : findLogoutUri(clientId)
+    CA --> BCN : uri
+    alt uri == null (백채널 로그아웃 미등록 앱)
+      note over BCN : 이 앱은 건너뜀
+    else uri ≠ null
+    BCN -> PN ** : «create»(clientId, uri, sid,\npersonId)
+
+    == ③ 백채널 알림 전송 ==
+    BCN -> LND : dispatch(n)
+    activate LND
+    LND -> JE : encode(...)  [createLogoutToken(n) 안에서]
+    JE --> LND : logoutToken
+    LND -> BLE : HTTPS POST logout(logoutToken)
+    activate BLE
+    BLE -> JD : decode(logoutToken)
+    JD --> BLE : claims (서명·iss·aud·exp·events 확인)
+    note over BLE : iss + sid가 같은\n앱 로컬 세션 종료
+    BLE --> LND : 200 OK
+    deactivate BLE
+    opt 2xx가 아니거나 연결 실패
+      note over LND : 애플리케이션 로그에만 기록\n(재시도·저장 없음)
+    end
+    deactivate LND
+    end
+  end
+  deactivate BCN
+end
+
+SS --> SLH
+deactivate SS
+SLH --> LF
+deactivate SLH
+
+== ① 이어서: 브라우저 쪽 정리 ==
+LF -> CCL : logout(req, res, authentication)
+note over CCL : 중앙 세션 쿠키 삭제\n(Set-Cookie 만료)
+LF -> SCL : logout(req, res, authentication)
+note over SCL : 현재 HTTP 세션 폐기\nSecurityContext 비움
+LF --> U : 302 로그아웃 완료 화면
+deactivate LF
+
+legend bottom
+  |= 색 |= 의미 |
+  | <#DBEAFE> | 프레임워크 제공 (Spring Security / Authorization Server) |
+  | <#FEF3C7> | 프레임워크 확장점을 구현한 CILS 코드 |
+  | <#F1F5F9> | PORT (직접 정의한 인터페이스, 괄호는 구현체) |
+  | <#F3E8FF> | 로그인 DCD에 정의된 구현체 (괄호) |
+  | <#ECFDF5> | 이 흐름에서 새로 생성되는 객체 |
+  리스너 실행 순서: 감사 → 토큰 폐기 → 알림 (등록 순서). 리스너 예외는 로그 후 계속.
+  비활성 세션 행은 바로 지우지 않음 (정리는 DB 정리 작업). dispatch는 구현 시 비동기로 실행 가능.
+endlegend
+@enduml
