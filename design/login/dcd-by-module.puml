@@ -95,6 +95,23 @@ package "코드 교환 및 토큰 발급" as Token #F6E4EF {
   }
   class "OAuth2AuthorizationCode\nAuthenticationProvider" as CodeExchangeProvider <<Spring>>
   class SidIdTokenCustomizer <<OAuth2TokenCustomizer>>
+  interface OAuth2TokenGenerator <<Spring>>
+  class DelegatingOAuth2TokenGenerator <<Spring>>
+  class JwtGenerator <<Spring>>
+  interface OAuth2TokenCustomizer <<Spring>>
+  class PermissionClaimCustomizer <<CILS>>
+  interface JwtEncoder <<Spring>>
+  class NimbusJwtEncoder <<Spring>>
+}
+
+package "권한 관리 · 앱별 유효 권한 조회" as Permission #DBF1ED {
+  interface PermissionQueryApi <<port>> {
+    +getPermissions(personId, appId): Set<String>
+  }
+  class PermissionService <<service>>
+  class PersonPermissions {
+    +permissionsFor(appId): Set<String>
+  }
 }
 
 package "인가 기록 저장 및 조회" as Grants #F8DECF {
@@ -214,6 +231,19 @@ note bottom of OAuth2ClientAuthenticationFilter
   토큰 요청에서 클라이언트 인증을 시작한다.
   OAuth2TokenEndpointFilter가 인가 코드 교환을 처리한다.
 end note
+
+CodeExchangeProvider --> OAuth2TokenGenerator : 토큰 생성 위임
+DelegatingOAuth2TokenGenerator ..|> OAuth2TokenGenerator
+DelegatingOAuth2TokenGenerator --> JwtGenerator : JWT 생성 위임
+JwtGenerator ..|> OAuth2TokenGenerator
+JwtGenerator --> OAuth2TokenCustomizer : 서명 전 클레임 구성
+SidIdTokenCustomizer ..|> OAuth2TokenCustomizer
+PermissionClaimCustomizer ..|> OAuth2TokenCustomizer
+PermissionClaimCustomizer --> PermissionQueryApi : access token의 현재 권한 조회
+PermissionService ..|> PermissionQueryApi
+PermissionService --> PersonPermissions : 대상 앱의 권한 합산
+JwtGenerator --> JwtEncoder : 완성된 클레임 서명
+NimbusJwtEncoder ..|> JwtEncoder
 
 legend bottom
   패키지는 로그인에 참여하는 논리적 책임을 나타낸다.

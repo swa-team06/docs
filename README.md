@@ -29,7 +29,7 @@ docs/
 ## 현재 자료 찾아보기
 
 - [설계 현황과 미결 사항](architecture/auth-session-decisions.md): 현재까지 논의한 정책과 보류 안건.
-- 로그인: [시퀀스](design/login/sequence.puml), [제공받은 DCD 원본](design/login/dcd-original.puml), [로그아웃 기준 통일 검토본](design/login/dcd-aligned-review.puml).
+- 로그인: [현재 시퀀스 보기](design/login/sequence-by-module.svg) · [PlantUML](design/login/sequence-by-module.puml) · [모듈별 DCD](design/login/dcd-by-module.puml). 이전 시퀀스와 DCD는 [로그인 아카이브](design/login/archive/)에 보관한다.
 - 로그아웃: [시퀀스](design/logout/sequence.puml), [DCD](design/logout/dcd.puml).
 - [토큰 발급·갱신](design/token/token-generation.drawio), [권한 관리](design/permission/permission-management.drawio): draw.io 원본. 각 파일에 개념 모델, DCD와 시퀀스가 포함되어 있다.
 - [과거 요구사항·설계 참고자료](reference.md): 이전 산출물과 현재 기준과의 차이.
