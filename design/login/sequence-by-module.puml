@@ -1,0 +1,139 @@
+@startuml
+title CILS 최초 로그인 · 모듈별 성공 시퀀스
+skinparam defaultFontName Malgun Gothic
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+autonumber
+
+actor "브라우저" as B
+participant "연동 앱" as RP
+participant "Spring Security\n필터 체인" as Chain
+database "중앙 HTTP 세션\nSpring Session / Redis" as HTTP
+box "사용자 인증" #E3F0DA
+participant "LoginController" as MVC
+participant "UsernamePassword\nAuthenticationFilter" as Form
+participant "ProviderManager" as PM
+participant "DaoAuthenticationProvider" as Dao
+participant "CilsUserDetailsService" as Users
+participant "UserRepository" as Accounts
+participant "DelegatingPasswordEncoder" as Encoder
+end box
+box "중앙 SSO 세션" #E4EEFB
+participant "SsoLoginSuccessHandler" as Success
+participant "SavedRequestAware\nAuthenticationSuccessHandler" as Resume
+participant "SsoReauthenticationFilter" as Check
+participant "SessionService" as Sess
+participant "SsoSessionRepository\n(JdbcSsoSessionRepository)" as Sessions
+end box
+box "인가 코드 발급" #FFF1BA
+participant "OAuth2Authorization\nEndpointFilter" as AF
+participant "SsoAuthorizationCodeProvider" as Wrap
+participant "OAuth2AuthorizationCodeRequest\nAuthenticationProvider" as Issue
+end box
+box "코드 교환 및 토큰 발급" #F6E4EF
+participant "OAuth2Client\nAuthenticationFilter" as ClientAuth
+participant "OAuth2TokenEndpointFilter" as TF
+participant "OAuth2AuthorizationCode\nAuthenticationProvider" as Exchange
+participant "SidIdTokenCustomizer" as Claims
+end box
+box "인가 기록 저장 및 조회" #F8DECF
+participant "OAuth2AuthorizationService\n(CilsJdbcAuthorizationStore)" as Grants
+end box
+
+== 인가 요청과 로그인 화면 ==
+B -> RP : 로그인 선택
+RP -> RP : state, nonce, PKCE verifier 보관
+RP --> B : 인가 URL로 이동 (S256 challenge)
+B -> Chain : GET /oauth2/authorize
+Chain -> AF : 인가 요청 처리
+note over AF,Issue
+  인가 처리에서 등록된 client와 redirect URI, scope, 응답 유형, PKCE 요청을 확인한다.
+  최초 요청에는 인증된 사용자와 CILS_SID가 없다.
+end note
+Chain -> HTTP : 저장된 인가 요청 보관
+Chain --> B : HTTP 세션 쿠키 · /login으로 이동
+B -> MVC : GET /login (MVC 경유)
+MVC --> B : CSRF 토큰이 포함된 로그인 폼
+
+== 자격 증명 검증 ==
+B -> Chain : POST /login (ID, 비밀번호, CSRF 토큰)
+Chain -> Form : CsrfFilter 검증 후 폼 인증
+Form -> PM : authenticate(폼 인증 요청)
+PM -> Dao : authenticate(폼 인증 요청)
+Dao -> Users : loadUserByUsername(loginId)
+Users -> Accounts : findByLoginId(loginId)
+Accounts --> Users : LoginAccount
+Users -> Accounts : findAuthorities(loginId)
+Accounts --> Users : 권한 목록
+Users --> Dao : CilsPrincipal
+Dao -> Encoder : matches(입력 비밀번호, 저장된 해시)
+Encoder --> Dao : true
+Dao --> PM : 인증된 Authentication
+PM --> Form : Authentication
+note over Form,Success : 성공 처리기 호출 전 세션 고정 보호로 HTTP 세션 ID를 교체하고 SecurityContext를 보관한다.
+
+== 중앙 세션 생성과 원래 요청 재개 ==
+Form -> Success : onAuthenticationSuccess(request, response, authentication)
+Success -> Sess : createSession(personId)
+Sess -> Sessions : insert(session)
+Sessions --> Sess : 저장 완료
+Sess --> Success : SsoSession (새 sid, active=true)
+Success -> HTTP : CILS_SID에 sid 저장
+Success -> Resume : 로그인 성공 후 리다이렉트 위임
+Resume --> B : 교체된 HTTP 세션 쿠키 · 저장된 인가 URL로 이동
+
+== 인가 코드와 sid 연결 ==
+B -> Chain : GET /oauth2/authorize 재개
+Chain -> Check : 복원된 인증과 CILS_SID로 재인증 필요 여부 확인
+Check -> Sess : findValidSession(sid, now)
+Sess -> Sessions : findById(sid)
+Sessions --> Sess : SsoSession
+Sess --> Check : 유효한 세션
+Chain -> AF : 인가 요청 처리
+note over AF,Wrap : 시작 시 설정한 readSid 콜백으로 요청의 sid를 전달한다.
+AF -> PM : authenticate(인가 요청)
+PM -> Wrap : authenticate(인가 요청)
+note over Wrap : 중앙 세션 소유자와 인증 사용자가 일치하는 성공 경로
+Wrap -> Issue : 표준 인가 코드 발급 위임
+Issue -> Grants : save(코드를 포함한 인가)
+Issue --> Wrap : 코드 발급 결과
+Wrap -> Sess : registerParticipant(sid, clientId, now)
+Sess -> Sessions : addParticipantIfValid(sid, clientId, now)
+Sessions --> Sess : true
+Sess --> Wrap : true
+Wrap -> Grants : save(cils_sid를 연결한 인가)
+Wrap --> PM : 인가 결과
+PM --> AF : 인가 결과
+AF --> B : 등록된 콜백으로 이동 (code, state)
+B -> RP : 콜백 요청
+
+== 앱 서버의 코드 교환과 로그인 완료 ==
+RP -> RP : 보관한 state와 대조
+RP -> Chain : POST /oauth2/token (code, verifier, redirect URI, 클라이언트 인증)
+note over Chain,TF : DCD의 TokenExchangeFilter는 이 요청을 JVM 내부에서 직렬화한다.
+Chain -> ClientAuth : 클라이언트 인증 및 PKCE 검증 경로
+Chain -> TF : 인증된 클라이언트의 코드 교환 요청
+TF -> PM : authenticate(코드 교환 요청)
+PM -> Exchange : authenticate(코드 교환 요청)
+Exchange -> Grants : findByToken(code, CODE)
+Grants --> Exchange : 인가 기록 (코드 상태, 요청 정보, cils_sid)
+note over Exchange,Claims
+  코드의 일회성·만료, 요청 앱과 redirect URI를 확인한다.
+  토큰 생성 과정에서 ID 토큰에는 sid, 액세스 토큰에는 대상 앱의 permissions를 담는다.
+end note
+[-> Claims : ID 토큰 생성 시 Spring의 커스터마이저 호출
+Claims -> Claims : 인가의 cils_sid를 sid 클레임에 반영
+Exchange -> Grants : save(코드 사용 완료 상태와 발급 토큰)
+Exchange --> PM : 토큰 발급 결과
+PM --> TF : 토큰 발급 결과
+TF --> RP : ID · access · refresh token
+RP -> RP : ID 토큰 서명, iss, aud, exp, nonce 검증
+RP -> RP : 로컬 세션에 sid 연결 · refresh token 서버 보관
+RP --> B : 앱 세션 쿠키 · 서비스 페이지로 이동
+
+legend bottom
+  보안 구성 모듈은 시작 시 체인과 provider를 조립한다. 그림의 ProviderManager는 각 경로의 인증 관리자 역할을 나타낸다.
+  SSO 세션과 인가 기록은 JDBC/H2 설계 기준이다. 발급과 로그아웃 경합의 우선순위 구현은 미결이다.
+endlegend
+@enduml

@@ -1,5 +1,30 @@
-# docs
-RUP 문서 및 발표자료 올리는 곳
+# file structure
+
+아래는 기존에 작성한 계획 구조이며, 현재 파일 목록은 [현재 자료 찾아보기](#현재-자료-찾아보기)를 참고한다.
+
+docs/
+├── README.md
+│
+├── requirements/
+│   ├── Use-Case
+│   └── QAS
+│
+├── architecture/
+│   ├── ADD
+│   └── Architecture-Design
+│
+├── design/
+│   ├── login/
+│   │   ├── sequence.puml
+│   │   └── dcd.puml
+│   └── logout/
+│       ├── sequence.puml
+│       └── dcd.puml
+│
+├── test/
+│   └── QAS-Evaluation
+│
+└── presentations/
 
 ## 현재 자료 찾아보기
 

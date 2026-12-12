@@ -1,0 +1,221 @@
+@startuml
+title CILS 로그인 · 모듈별 설계 클래스 다이어그램
+top to bottom direction
+allowmixing
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam nodesep 16
+skinparam ranksep 56
+skinparam defaultFontName Malgun Gothic
+hide empty members
+
+package "사용자 인증" as Identity #E3F0DA {
+  class LoginController <<controller>> {
+    ~login(): String
+  }
+  class CsrfFilter <<Spring>>
+  class UsernamePasswordAuthenticationFilter <<Spring>>
+  interface AuthenticationManager
+  class ProviderManager <<Spring>>
+  interface AuthenticationProvider
+  class DaoAuthenticationProvider <<Spring>>
+  interface UserDetailsService
+  class CilsUserDetailsService <<UserDetailsService>>
+  class CilsPrincipal <<UserDetails>> {
+    -personId: long
+    -username: String
+  }
+  class UserRepository <<JDBC repository>> {
+    ~findByLoginId(loginId: String): Optional<LoginAccount>
+    ~findAuthorities(loginId: String): List<String>
+  }
+  class "UserRepository.LoginAccount" as LoginAccount <<record>>
+  interface PasswordEncoder
+  class DelegatingPasswordEncoder <<Spring>>
+}
+
+package "중앙 SSO 세션" as Session #E4EEFB {
+  class SsoLoginSuccessHandler <<AuthenticationSuccessHandler>> {
+    +onAuthenticationSuccess(request, response, authentication): void
+    {static} ~readSid(request): String
+  }
+  class SavedRequestAwareAuthenticationSuccessHandler <<Spring>>
+  class SsoReauthenticationFilter <<OncePerRequestFilter>> {
+    -authorizationEndpoint: String
+    -clearAuthentication: SecurityContextLogoutHandler
+    #shouldNotFilter(request): boolean
+  }
+  class SessionService <<service>> {
+    -repository: SsoSessionRepository
+    -listeners: List<SessionInvalidationListener>
+    ~createSession(personId: PersonId): SsoSession
+    ~findValidSession(sid: String, now: Instant): Optional<SsoSession>
+    ~registerParticipant(sid, clientId, now): boolean
+    +invalidate(sid: String, context: InvalidationContext): void
+    +invalidateAllOf(personId: PersonId, context: InvalidationContext): void
+    +invalidateForPermissionChange(subjectId: PersonId, actorId: String): void
+  }
+  interface SsoSessionRepository <<port>> {
+    +insert(session: SsoSession): void
+    +findById(sid: String): Optional<SsoSession>
+    +addParticipantIfValid(sid: String, clientId: String, now: Instant): boolean
+    +invalidateAndLoad(sid: String): SsoSession
+    +findAllByPersonId(personId: PersonId): List<SsoSession>
+  }
+  class JdbcSsoSessionRepository <<JDBC adapter>> {
+    -jdbc: JdbcOperations
+  }
+  class SsoSession {
+    -sid: String
+    -personId: PersonId
+    -active: boolean
+    -expiresAt: Instant
+    -participants: Set<String>
+    +isValid(now: Instant): boolean
+    +belongsTo(personId: PersonId): boolean
+  }
+}
+
+package "인가 코드 발급" as Authorize #FFF1BA {
+  class OAuth2AuthorizationEndpointFilter <<Spring>>
+  class SsoAuthorizationCodeProvider <<CILS>> {
+    -transaction: TransactionTemplate
+    +authenticate(authentication): Authentication
+    +supports(authentication): boolean
+  }
+  class "OAuth2AuthorizationCodeRequest\nAuthenticationProvider" as CodeRequestProvider <<Spring>>
+}
+
+package "코드 교환 및 토큰 발급" as Token #F6E4EF {
+  class OAuth2ClientAuthenticationFilter <<Spring>>
+  class OAuth2TokenEndpointFilter <<Spring>>
+  class TokenExchangeFilter <<OncePerRequestFilter>> {
+    -exchangeLock: ReentrantLock
+  }
+  class "OAuth2AuthorizationCode\nAuthenticationProvider" as CodeExchangeProvider <<Spring>>
+  class SidIdTokenCustomizer <<OAuth2TokenCustomizer>>
+}
+
+package "인가 기록 저장 및 조회" as Grants #F8DECF {
+  interface OAuth2AuthorizationService <<Spring>>
+  class JdbcOAuth2AuthorizationService <<Spring>>
+  class CilsJdbcAuthorizationStore <<JDBC adapter>>
+  class JdbcAuthorizationCodeStore <<JDBC adapter>>
+  interface SessionAuthorizationIndex <<port>> {
+    +findBySid(sid: String): List<SsoTokenSet>
+    +findAuthorizationIds(sid: String): Set<String>
+  }
+  class SsoTokenSet <<record>> {
+    idToken: String
+    accessToken: String
+    refreshToken: String
+  }
+}
+
+package "보안 구성" as Config #F2F2F2 {
+  class SecurityConfiguration <<configuration>> {
+    ~protocol(http: HttpSecurity, settings: AuthorizationServerSettings): SecurityFilterChain
+    ~pages(http: HttpSecurity): SecurityFilterChain
+    ~passwordAuthentication(users: UserDetailsService, encoder: PasswordEncoder): DaoAuthenticationProvider
+  }
+  class SsoAuthorizationDetails <<ObjectPostProcessor>> {
+    +postProcess(filter): OAuth2AuthorizationEndpointFilter
+  }
+  class AuthorizationData <<configuration>> {
+    ~passwordEncoder(): PasswordEncoder
+    ~authorizations(jdbc, clients): CilsJdbcAuthorizationStore
+  }
+}
+
+package "Tier 2  ·  Data (데이터 저장소 영역)" as Data #F2C6B7 {
+  database "H2\nCILS 데이터베이스" as Db
+  note right of Db
+    **H2에 저장되는 테이블**
+    계정 · users, authorities
+    중앙 세션 · sso_session, sso_session_participant
+    인가 및 토큰 · oauth2_authorization, cils_authorization_code
+  end note
+}
+
+UserRepository ..> Db : 계정 및 권한 조회
+JdbcSsoSessionRepository ..> Db : 중앙 세션과 참여 앱
+CilsJdbcAuthorizationStore ..> Db : 인가 정보 및 토큰
+JdbcAuthorizationCodeStore ..> Db : 인가 코드
+SecurityConfiguration ..> SsoAuthorizationDetails : 후처리기 등록
+SsoAuthorizationDetails ..> OAuth2AuthorizationEndpointFilter : details source 설정
+SsoAuthorizationDetails ..> SsoLoginSuccessHandler : readSid 콜백 지정
+SecurityConfiguration ..> SsoAuthorizationCodeProvider : 기본 제공자 래핑
+SecurityConfiguration ..> SsoLoginSuccessHandler : pages 성공 처리기 등록
+SecurityConfiguration ..> TokenExchangeFilter : protocol에 등록
+SecurityConfiguration ..> SsoReauthenticationFilter : protocol에 등록
+AuthorizationData ..> DelegatingPasswordEncoder : 팩토리로 생성
+AuthorizationData ..> CilsJdbcAuthorizationStore : 빈 생성
+
+note right of SecurityConfiguration
+  protocol (우선순위 1) · 인가 서버 엔드포인트
+  pages (우선순위 2) · 로그인 화면과 폼 인증
+  두 체인은 요청 캐시와 보안 컨텍스트 저장소를 공유한다.
+  SsoAuthorizationDetails와 TokenExchangeFilter는
+  이 설정 클래스의 private static 중첩 클래스다.
+end note
+note right of LoginController
+  GET /login · MVC가 login 뷰를 반환한다.
+  POST /login · UsernamePasswordAuthenticationFilter가 처리한다.
+end note
+note right of TokenExchangeFilter
+  CsrfFilter 앞에 등록. POST /oauth2/token 처리 중
+  한 JVM 안에서 교환 요청을 직렬화한다.
+end note
+note right of SsoReauthenticationFilter
+  SecurityContextHolderFilter 뒤에 등록.
+  GET 인가 엔드포인트에서 인증된 CILS 사용자의
+  중앙 세션이 유효하지 않으면 인증을 지우고 체인을 계속한다.
+end note
+
+UsernamePasswordAuthenticationFilter --> AuthenticationManager : 폼 인증 요청
+ProviderManager ..|> AuthenticationManager
+ProviderManager --> AuthenticationProvider : 지원하는 제공자에 위임
+DaoAuthenticationProvider ..|> AuthenticationProvider
+SsoAuthorizationCodeProvider ..|> AuthenticationProvider
+UsernamePasswordAuthenticationFilter --> SsoLoginSuccessHandler : 인증 성공 시
+SsoLoginSuccessHandler --> SavedRequestAwareAuthenticationSuccessHandler : 저장된 요청 재개
+SsoLoginSuccessHandler --> SessionService : 중앙 세션 생성
+SsoReauthenticationFilter --> SessionService : 유효성 조회
+DaoAuthenticationProvider --> UserDetailsService
+DaoAuthenticationProvider --> PasswordEncoder
+DelegatingPasswordEncoder ..|> PasswordEncoder
+CilsUserDetailsService ..|> UserDetailsService
+CilsUserDetailsService --> UserRepository
+CilsUserDetailsService ..> CilsPrincipal : 생성
+UserRepository ..> LoginAccount : 조회 결과
+
+OAuth2AuthorizationEndpointFilter ..> SsoAuthorizationCodeProvider : 인증 관리자 경유
+SsoAuthorizationCodeProvider --> CodeRequestProvider : 표준 코드 발급 위임
+SsoAuthorizationCodeProvider --> SessionService : 소유자 확인 및 참여 앱 등록
+SsoAuthorizationCodeProvider --> OAuth2AuthorizationService : 인가 정보에 cils_sid 연결
+OAuth2TokenEndpointFilter ..> CodeExchangeProvider : 인증 관리자 경유
+CodeExchangeProvider --> OAuth2AuthorizationService : 코드 조회 및 토큰 저장
+note right of SidIdTokenCustomizer
+  토큰 생성 시 호출된다. ID 토큰에는 저장된
+  인가 정보의 cils_sid를 sid 클레임으로 추가한다.
+end note
+
+SessionService --> SsoSessionRepository
+SessionService ..> SsoSession : 생성 및 만료 확인
+JdbcSsoSessionRepository ..|> SsoSessionRepository
+CilsJdbcAuthorizationStore ..|> SessionAuthorizationIndex
+SessionAuthorizationIndex ..> SsoTokenSet : 조회 결과
+CilsJdbcAuthorizationStore --|> JdbcOAuth2AuthorizationService
+JdbcOAuth2AuthorizationService ..|> OAuth2AuthorizationService
+CilsJdbcAuthorizationStore --> JdbcAuthorizationCodeStore
+
+note bottom of OAuth2ClientAuthenticationFilter
+  토큰 요청에서 클라이언트 인증을 시작한다.
+  OAuth2TokenEndpointFilter가 인가 코드 교환을 처리한다.
+end note
+
+legend bottom
+  패키지는 로그인에 참여하는 논리적 책임을 나타낸다.
+endlegend
+@enduml
